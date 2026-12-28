@@ -1,0 +1,122 @@
+font dir="docs/diagrams/fonts"
+font name="Microsoft YaHei UI" as="ui"
+canvas 1600x900 bg="#f8fafc"
+
+text "需求重定位：从「接入调试台」到「运行状态呈现中心」" 56 40 size=40 color="#0f172a" font="ui"
+text "同一条产品线，只调整主次：把「看运行状态」放到第一屏，把「点按钮」收进设置里的高级工作台" 56 96 size=20 color="#64748b" font="ui"
+
+roundrect 56 156 460 552 r=18 fill="#ffffff" stroke="#cbd5e1" strokew=2
+pill "v1.0.x 旧主界面" 80 178 size=16 fill="#e2e8f0" textcolor="#334155" font="ui"
+text "接入调试台" 80 224 size=28 color="#0f172a" font="ui"
+
+roundrect 80 278 120 186 r=10 fill="#f1f5f9" stroke="#cbd5e1" strokew=1
+text "服务列表" 92 290 size=17 color="#334155" font="ui"
+text "zsd-studio" 92 330 size=14 color="#475569" font="ui"
+text "z-imlang" 92 356 size=14 color="#475569" font="ui"
+text "zsearch" 92 382 size=14 color="#475569" font="ui"
+text "… 11 个" 92 408 size=14 color="#64748b" font="ui"
+
+roundrect 212 278 160 186 r=10 fill="#f1f5f9" stroke="#cbd5e1" strokew=1
+text "详情 / 试调" 224 290 size=17 color="#334155" font="ui"
+text "工具清单" 224 330 size=14 color="#475569" font="ui"
+text "JSON 参数" 224 356 size=14 color="#475569" font="ui"
+text "接入预览" 224 382 size=14 color="#475569" font="ui"
+text "日志输出" 224 408 size=14 color="#475569" font="ui"
+
+roundrect 384 278 112 186 r=10 fill="#f1f5f9" stroke="#cbd5e1" strokew=1
+text "操作面板" 396 290 size=17 color="#334155" font="ui"
+text "试调" 396 330 size=14 color="#475569" font="ui"
+text "写入" 396 356 size=14 color="#475569" font="ui"
+text "回滚" 396 382 size=14 color="#475569" font="ui"
+text "导出" 396 408 size=14 color="#475569" font="ui"
+
+text "旧姿势：打开先面对表单、按钮与日志" 80 494 size=18 color="#475569" font="ui"
+text "适合接入配置与试调排障" 80 530 size=18 color="#475569" font="ui"
+text "不适合挂在显示器上长期看" 80 566 size=18 color="#b45309" font="ui"
+roundrect 80 618 412 62 r=12 fill="#f8fafc" stroke="#e2e8f0" strokew=1
+text "旧能力全部保留，不删除" 96 632 size=17 color="#334155" font="ui"
+text "发现 / 体检 / 试调 / 安全接入 / 回滚 / 导出" 96 658 size=13 color="#64748b" font="ui"
+
+arrow from="536,432" to="700,432" style=solid lw=5 color="#2563eb" head=16 label="需求重定位" labelbg="#dbeafe" labeltext="#1d4ed8" size=18 font="ui"
+text "先看状态" 620 480 size=18 color="#475569" font="ui" align=center
+text "少操作" 620 512 size=18 color="#475569" font="ui" align=center
+text "能力不丢" 620 544 size=18 color="#475569" font="ui" align=center
+
+roundrect 720 156 824 552 r=18 fill="#ffffff" stroke="#cbd5e1" strokew=2
+pill "v1.1.0 新主界面" 744 178 size=16 fill="#dcfce7" textcolor="#166534" font="ui"
+text "运行状态呈现中心" 744 224 size=28 color="#0f172a" font="ui"
+
+roundrect 744 274 184 46 r=10 fill="#f8fafc" stroke="#e2e8f0" strokew=1
+text "在线 11/11" 760 288 size=17 color="#0f172a" font="ui"
+roundrect 940 274 184 46 r=10 fill="#f8fafc" stroke="#e2e8f0" strokew=1
+text "平均延迟 812 ms" 956 288 size=17 color="#0f172a" font="ui"
+roundrect 1136 274 184 46 r=10 fill="#f8fafc" stroke="#e2e8f0" strokew=1
+text "工具总数 113" 1152 288 size=17 color="#0f172a" font="ui"
+roundrect 1332 274 188 46 r=10 fill="#f8fafc" stroke="#e2e8f0" strokew=1
+text "成功率 100%" 1348 288 size=17 color="#0f766e" font="ui"
+
+roundrect 744 336 420 136 r=12 fill="#f8fafc" stroke="#cbd5e1" strokew=1
+text "服务运行矩阵 + 延迟 sparkline" 760 348 size=17 color="#334155" font="ui"
+circle 776 392 5 fill="#10b981"
+text "zsd-studio" 792 382 size=15 color="#0f172a" font="ui"
+polyline pts="990,396;1004,392;1018,394;1032,386;1046,390;1060,384" color="#2563eb" lw=2
+text "41 ms" 1150 382 size=15 color="#475569" font="ui" align=right
+circle 776 424 5 fill="#10b981"
+text "z-imlang" 792 414 size=15 color="#0f172a" font="ui"
+polyline pts="990,428;1004,420;1018,424;1032,414;1046,418;1060,408" color="#2563eb" lw=2
+text "484 ms" 1150 414 size=15 color="#475569" font="ui" align=right
+circle 776 456 5 fill="#10b981"
+text "z-fontstudio" 792 446 size=15 color="#0f172a" font="ui"
+polyline pts="990,460;1004,456;1018,458;1032,454;1046,456;1060,452" color="#2563eb" lw=2
+text "127 ms" 1150 446 size=15 color="#475569" font="ui" align=right
+
+roundrect 1176 336 166 136 r=12 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "健康分布" 1188 348 size=17 color="#334155" font="ui"
+circle 1216 414 26 fill="#2563eb"
+circle 1216 414 15 fill="#ffffff"
+text "正常 11" 1252 392 size=14 color="#0f766e" font="ui"
+text "异常 0" 1252 420 size=14 color="#64748b" font="ui"
+text "待测 0" 1252 448 size=14 color="#64748b" font="ui"
+
+roundrect 1354 336 166 136 r=12 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "延迟趋势" 1366 348 size=17 color="#334155" font="ui"
+line 1368 448 1504 448 color="#e2e8f0" lw=1
+polyline pts="1368,440;1392,432;1416,436;1440,424;1464,430;1500,422" color="#2563eb" lw=2
+polyline pts="1368,430;1392,422;1416,426;1440,414;1464,420;1500,414" color="#f59e0b" lw=2
+
+roundrect 744 484 776 74 r=12 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "选中服务详情" 760 492 size=16 color="#334155" font="ui"
+text "z-imlang · 正常 · 484 ms · 14 个工具 · 最近巡检成功" 760 522 size=16 color="#475569" font="ui"
+
+roundrect 744 570 776 74 r=12 fill="#f8fafc" stroke="#cbd5e1" strokew=1
+text "运行事件流" 760 578 size=16 color="#334155" font="ui"
+text "12:34:05 第 12 轮巡检完成：11/11 正常，113 个工具，812 ms" 760 608 size=15 color="#475569" font="ui"
+
+roundrect 744 660 120 42 r=9 fill="#2563eb"
+text "开始监测" 804 668 size=16 color="#ffffff" font="ui" align=center
+roundrect 876 660 120 42 r=9 fill="#f8fafc" stroke="#cbd5e1" strokew=1
+text "停止监测" 936 668 size=16 color="#0f172a" font="ui" align=center
+roundrect 1008 660 120 42 r=9 fill="#f8fafc" stroke="#cbd5e1" strokew=1
+text "设置" 1068 668 size=16 color="#0f172a" font="ui" align=center
+roundrect 1140 660 120 42 r=9 fill="#f8fafc" stroke="#cbd5e1" strokew=1
+text "大屏" 1200 668 size=16 color="#0f172a" font="ui" align=center
+roundrect 1272 660 120 42 r=9 fill="#f8fafc" stroke="#cbd5e1" strokew=1
+text "关闭" 1332 668 size=16 color="#0f172a" font="ui" align=center
+text "常驻操作仅 5 个" 1410 670 size=16 color="#64748b" font="ui"
+
+roundrect 56 744 460 104 r=16 fill="#ffffff" stroke="#e2e8f0" strokew=1
+text "呈现优先" 80 760 size=22 color="#0f172a" font="ui"
+text "首屏不点控件，直接看清状态与趋势" 80 798 size=15 color="#475569" font="ui"
+text "异常优先高亮，事件流可追溯" 80 822 size=15 color="#475569" font="ui"
+
+roundrect 532 744 460 104 r=16 fill="#ffffff" stroke="#e2e8f0" strokew=1
+text "操作面 仅 5 个" 556 760 size=22 color="#0f172a" font="ui"
+text "开始 / 停止 / 设置 / 大屏 / 关闭" 556 798 size=15 color="#475569" font="ui"
+text "其余操作全部收进设置弹窗" 556 822 size=15 color="#475569" font="ui"
+
+roundrect 1008 744 536 104 r=16 fill="#ffffff" stroke="#e2e8f0" strokew=1
+text "高级能力不丢失" 1032 760 size=22 color="#0f172a" font="ui"
+text "试调 / 安全接入 / 回滚 / 导出片段" 1032 798 size=15 color="#475569" font="ui"
+text "入口：设置 → 高级工作台" 1032 822 size=15 color="#475569" font="ui"
+
+out "09-requirement-shift-to-presentation-center.png"

@@ -1,0 +1,87 @@
+font dir="docs/diagrams/fonts"
+font name="Microsoft YaHei UI" as="ui"
+canvas 1600x900 bg="#f8fafc"
+
+text "中心性工具设计检查单：10 问做成「运行状态呈现中心」" 56 38 size=40 color="#0f172a" font="ui"
+text "可复用到 Z-MCP Hub、Z-AgentHub、Z-UpdateCenter、ZToolBox 更新面板等长期挂屏类工具" 56 94 size=20 color="#64748b" font="ui"
+
+roundrect 56 148 222 70 r=12 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "1 判断需求" 167 166 size=20 color="#0f172a" font="ui" align=center
+arrow from="282,183" to="312,183" style=solid lw=3 color="#2563eb" head=10
+roundrect 316 148 222 70 r=12 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "2 定主界面" 427 166 size=20 color="#0f172a" font="ui" align=center
+arrow from="542,183" to="572,183" style=solid lw=3 color="#2563eb" head=10
+roundrect 576 148 222 70 r=12 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "3 选 UI 路线" 687 166 size=20 color="#0f172a" font="ui" align=center
+arrow from="802,183" to="832,183" style=solid lw=3 color="#2563eb" head=10
+roundrect 836 148 222 70 r=12 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "4 做呈现" 947 166 size=20 color="#0f172a" font="ui" align=center
+arrow from="1062,183" to="1092,183" style=solid lw=3 color="#2563eb" head=10
+roundrect 1096 148 222 70 r=12 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "5 真实验收" 1207 166 size=20 color="#0f172a" font="ui" align=center
+arrow from="1322,183" to="1352,183" style=solid lw=3 color="#2563eb" head=10
+roundrect 1356 148 222 70 r=12 fill="#2563eb" stroke="#2563eb" strokew=1
+text "6 发布闭环" 1467 166 size=20 color="#ffffff" font="ui" align=center
+
+text "复用检查单（10 问）" 56 246 size=24 color="#0f172a" font="ui"
+
+roundrect 56 284 724 100 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+pill "01" 76 298 size=15 fill="#dbeafe" textcolor="#1d4ed8" font="ui"
+text "它是不是用户长期“看”的工具？" 130 294 size=20 color="#0f172a" font="ui"
+text "会开在专门显示器上持续看状态，而不是频繁点按钮" 76 336 size=15 color="#475569" font="ui"
+
+roundrect 56 396 724 100 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+pill "02" 76 410 size=15 fill="#dbeafe" textcolor="#1d4ed8" font="ui"
+text "常驻操作是否不超过 5 个？" 130 406 size=20 color="#0f172a" font="ui"
+text "只留 开始监测 / 停止监测 / 设置 / 大屏 / 关闭" 76 448 size=15 color="#475569" font="ui"
+
+roundrect 56 508 724 100 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+pill "03" 76 522 size=15 fill="#dbeafe" textcolor="#1d4ed8" font="ui"
+text "主屏六区块是否齐全？" 130 518 size=20 color="#0f172a" font="ui"
+text "KPI · 服务矩阵（含 sparkline）· 健康分布" 76 556 size=15 color="#475569" font="ui"
+text "延迟趋势 · 选中服务详情 · 运行事件流" 76 578 size=15 color="#475569" font="ui"
+
+roundrect 56 620 724 100 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+pill "04" 76 634 size=15 fill="#dbeafe" textcolor="#1d4ed8" font="ui"
+text "是否支持双主题与全屏长跑？" 130 630 size=20 color="#0f172a" font="ui"
+text "浅色 Flux Workbench + 深色监控大屏；F11 全屏、Esc 恢复" 76 668 size=15 color="#475569" font="ui"
+text "ui.ini 持久化主题 / 巡检间隔 / 自动开始 / 启动全屏" 76 690 size=15 color="#475569" font="ui"
+
+roundrect 56 732 724 100 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+pill "05" 76 746 size=15 fill="#dbeafe" textcolor="#1d4ed8" font="ui"
+text "五态与空态是否都有明确呈现？" 130 742 size=20 color="#0f172a" font="ui"
+text "待机 · 首轮单点 · 稳态 · 异常 · 停止；首轮有数据就画单点" 76 780 size=15 color="#475569" font="ui"
+text "空态不空白：等待首次巡检… / 等待首轮巡检完成…" 76 802 size=15 color="#475569" font="ui"
+
+roundrect 820 284 724 100 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+pill "06" 840 298 size=15 fill="#dbeafe" textcolor="#1d4ed8" font="ui"
+text "UI 路线是否采用混合路线？" 894 294 size=20 color="#0f172a" font="ui"
+text "LCL 宿主窗体（.lfm + .pas）+ Z.DrawEngine 自绘画布" 840 336 size=15 color="#475569" font="ui"
+text "设置 / 输入仍用原生 LCL 弹窗，固定浅色保证对比度" 840 358 size=15 color="#475569" font="ui"
+
+roundrect 820 396 724 100 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+pill "07" 840 410 size=15 fill="#dbeafe" textcolor="#1d4ed8" font="ui"
+text "高级能力是否完整保留？" 894 406 size=20 color="#0f172a" font="ui"
+text "试调 / 安全接入 / 回滚 / 导出片段 → 设置 → 高级工作台" 840 448 size=15 color="#475569" font="ui"
+
+roundrect 820 508 724 100 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+pill "08" 840 522 size=15 fill="#dbeafe" textcolor="#1d4ed8" font="ui"
+text "运行数据是否落盘且与界面同源？" 894 518 size=20 color="#0f172a" font="ui"
+text "metrics.csv · events.log · ui.ini 可回放、可校验、可审计" 840 556 size=15 color="#475569" font="ui"
+
+roundrect 820 620 724 100 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+pill "09" 840 634 size=15 fill="#dbeafe" textcolor="#1d4ed8" font="ui"
+text "是否用真实采样做 UI 验收？" 894 630 size=20 color="#0f172a" font="ui"
+text "UI_SMOKE_OK：真实跑至少 2 轮巡检 + 4 张单窗口截图" 840 668 size=15 color="#475569" font="ui"
+text "UI_DESIGN 含布局 / 色板 / 状态机 / 点击路径 / 评审记录" 840 690 size=15 color="#475569" font="ui"
+
+roundrect 820 732 724 100 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+pill "10" 840 746 size=15 fill="#dbeafe" textcolor="#1d4ed8" font="ui"
+text "发布闭环是否完成？" 894 742 size=20 color="#0f172a" font="ui"
+text "GitHub / Gitee Release + Z-UpdateCenter 索引校验" 840 780 size=15 color="#475569" font="ui"
+text "zpascal.net 工具条目更新 + 公网回读 + 知识库回写" 840 802 size=15 color="#475569" font="ui"
+
+text "配套：知识库 92_TOOL_PRODUCT_DESIGN/52 · docs/UI_DESIGN.md · docs/images/08～10" 56 852 size=16 color="#64748b" font="ui"
+text "图示由 Z.ImLang 生成（docs/diagrams/*.ims）" 1120 852 size=16 color="#64748b" font="ui"
+
+out "11-center-tool-design-checklist.png"

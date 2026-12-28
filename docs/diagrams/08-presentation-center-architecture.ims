@@ -1,0 +1,106 @@
+font dir="docs/diagrams/fonts"
+font name="Microsoft YaHei UI" as="ui"
+canvas 1600x900 bg="#f8fafc"
+
+text "运行状态呈现中心：主界面信息架构" 56 40 size=40 color="#0f172a" font="ui"
+text "固定 5 个操作按钮；低频能力收进「设置 → 高级工作台」；首屏不点任何控件也能看清运行状态" 56 96 size=20 color="#64748b" font="ui"
+
+roundrect 56 146 1488 662 r=18 fill="#ffffff" stroke="#cbd5e1" strokew=2
+
+roundrect 76 166 1448 60 r=12 fill="#f1f5f9" stroke="#e2e8f0" strokew=1
+text "Z-MCP Hub · 运行呈现中心" 96 182 size=22 color="#0f172a" font="ui"
+pill "监测中" 560 180 size=16 fill="#dcfce7" textcolor="#166534" font="ui"
+text "第 12 轮 · 巡检间隔 10s · 上次耗时 812 ms" 1010 184 size=18 color="#475569" font="ui"
+
+roundrect 76 236 231 86 r=12 fill="#ffffff" stroke="#e2e8f0" strokew=1
+text "在线服务" 92 246 size=15 color="#64748b" font="ui"
+text "11 / 11" 92 270 size=28 color="#0f172a" font="ui"
+
+roundrect 319 236 231 86 r=12 fill="#ffffff" stroke="#e2e8f0" strokew=1
+text "平均延迟" 335 246 size=15 color="#64748b" font="ui"
+text "812 ms" 335 270 size=28 color="#0f172a" font="ui"
+
+roundrect 562 236 231 86 r=12 fill="#ffffff" stroke="#e2e8f0" strokew=1
+text "工具总数" 578 246 size=15 color="#64748b" font="ui"
+text "113" 578 270 size=28 color="#0f172a" font="ui"
+
+roundrect 805 236 231 86 r=12 fill="#ffffff" stroke="#e2e8f0" strokew=1
+text "巡检成功率" 821 246 size=15 color="#64748b" font="ui"
+text "100%" 821 270 size=28 color="#0f766e" font="ui"
+
+roundrect 1048 236 231 86 r=12 fill="#ffffff" stroke="#e2e8f0" strokew=1
+text "异常服务" 1064 246 size=15 color="#64748b" font="ui"
+text "0" 1064 270 size=28 color="#0f766e" font="ui"
+
+roundrect 1291 236 231 86 r=12 fill="#ffffff" stroke="#e2e8f0" strokew=1
+text "运行时长" 1307 246 size=15 color="#64748b" font="ui"
+text "00:12:34" 1307 270 size=28 color="#0f172a" font="ui"
+
+roundrect 76 340 720 290 r=14 fill="#f8fafc" stroke="#cbd5e1" strokew=1
+text "服务运行矩阵（点击卡片或 ← / → 切换）" 96 356 size=20 color="#0f172a" font="ui"
+
+roundrect 96 396 680 46 r=10 fill="#ffffff" stroke="#e2e8f0" strokew=1
+circle 116 419 6 fill="#10b981"
+text "zsd-studio" 136 406 size=18 color="#0f172a" font="ui"
+polyline pts="500,424;520,420;540,422;560,414;580,418;600,410" color="#2563eb" lw=2
+text "41 ms" 752 406 size=18 color="#475569" font="ui" align=right
+
+roundrect 96 450 680 46 r=10 fill="#ffffff" stroke="#e2e8f0" strokew=1
+circle 116 473 6 fill="#10b981"
+text "z-imlang" 136 460 size=18 color="#0f172a" font="ui"
+polyline pts="500,478;520,466;540,470;560,458;580,462;600,450" color="#2563eb" lw=2
+text "484 ms" 752 460 size=18 color="#475569" font="ui" align=right
+
+roundrect 96 504 680 46 r=10 fill="#ffffff" stroke="#e2e8f0" strokew=1
+circle 116 527 6 fill="#10b981"
+text "z-fontstudio" 136 514 size=18 color="#0f172a" font="ui"
+polyline pts="500,532;520,528;540,530;560,526;580,528;600,524" color="#2563eb" lw=2
+text "127 ms" 752 514 size=18 color="#475569" font="ui" align=right
+
+roundrect 96 558 680 46 r=10 fill="#ffffff" stroke="#e2e8f0" strokew=1
+circle 116 581 6 fill="#10b981"
+text "zsearch" 136 568 size=18 color="#0f172a" font="ui"
+polyline pts="500,586;520,582;540,584;560,580;580,582;600,578" color="#2563eb" lw=2
+text "96 ms" 752 568 size=18 color="#475569" font="ui" align=right
+
+roundrect 820 340 350 140 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "健康分布" 840 356 size=20 color="#0f172a" font="ui"
+circle 884 420 34 fill="#2563eb"
+circle 884 420 20 fill="#ffffff"
+text "11/11" 884 412 size=16 color="#0f172a" font="ui" align=center
+text "正常 11" 936 394 size=17 color="#0f766e" font="ui"
+text "异常 0" 936 422 size=17 color="#64748b" font="ui"
+text "待测 0" 936 450 size=17 color="#64748b" font="ui"
+
+roundrect 1186 340 338 140 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "延迟趋势（平均 / 最大）" 1206 356 size=20 color="#0f172a" font="ui"
+line 1208 454 1504 454 color="#e2e8f0" lw=1
+polyline pts="1210,438;1260,430;1310,434;1360,422;1410,428;1460,420;1502,426" color="#f59e0b" lw=2
+polyline pts="1210,446;1260,438;1310,442;1360,432;1410,438;1460,430;1502,434" color="#2563eb" lw=3
+circle 1498 432 4 fill="#2563eb"
+
+roundrect 820 496 704 134 r=14 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "选中服务详情" 840 510 size=20 color="#0f172a" font="ui"
+text "z-imlang · 正常 · 484 ms · 14 个工具" 840 544 size=18 color="#0f172a" font="ui"
+text "传输：stdio · 来源：<ZToolBox> · 已接入：Z-AgentHub" 840 576 size=17 color="#475569" font="ui"
+text "最近巡检：第 12 轮 12:34:05 · initialize + tools/list 成功" 840 602 size=17 color="#64748b" font="ui"
+
+roundrect 76 642 1448 144 r=14 fill="#f8fafc" stroke="#cbd5e1" strokew=1
+text "运行事件流" 96 654 size=20 color="#0f172a" font="ui"
+text "12:34:05  第 12 轮巡检完成：11/11 正常，113 个工具，耗时 812 ms" 96 690 size=17 color="#334155" font="ui"
+text "12:33:55  第 11 轮巡检完成：11/11 正常，113 个工具，耗时 798 ms" 96 720 size=17 color="#334155" font="ui"
+text "12:33:30  设置变更：巡检间隔 10s；主题：浅色 Flux Workbench" 96 750 size=17 color="#64748b" font="ui"
+
+roundrect 76 828 170 52 r=10 fill="#2563eb"
+text "开始监测 F5" 161 842 size=20 color="#ffffff" font="ui" align=center
+roundrect 262 828 170 52 r=10 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "停止监测 F6" 347 842 size=20 color="#0f172a" font="ui" align=center
+roundrect 448 828 170 52 r=10 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "设置 F8" 533 842 size=20 color="#0f172a" font="ui" align=center
+roundrect 634 828 170 52 r=10 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "大屏 F11" 719 842 size=20 color="#0f172a" font="ui" align=center
+roundrect 820 828 170 52 r=10 fill="#ffffff" stroke="#cbd5e1" strokew=1
+text "关闭" 905 842 size=20 color="#0f172a" font="ui" align=center
+text "试调 / 安全接入 / 回滚 → 设置 → 高级工作台" 1008 846 size=18 color="#64748b" font="ui"
+
+out "08-presentation-center-architecture.png"

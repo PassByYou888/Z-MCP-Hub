@@ -25,4 +25,5 @@ tests/*.pyc
 # 说明：app/zmcphub-ui.res、app/zmcphub-ui.manifest 与 dep 内的 .RES 属于工程资源，强制纳入
 !app/zmcphub-ui.res
 !app/zmcphub-ui.manifest
-!dep/*.RES
+!dep/*.RES# docs/diagrams generated font assets (rebuild with scripts/render_imlang_diagrams.ps1)
+docs/diagrams/fonts/*.zFont
