@@ -8,6 +8,7 @@ object ZMcpHubSettings: TZMcpHubSettingsForm
   Constraints.MinHeight = 456
   Constraints.MinWidth = 580
   Font.Height = -12
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Position = poMainFormCenter
   ShowHint = False
@@ -29,6 +30,7 @@ object ZMcpHubSettings: TZMcpHubSettingsForm
       Height = 24
       Caption = '运行呈现中心 · 设置'
       Font.Height = -18
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
     end
@@ -39,6 +41,7 @@ object ZMcpHubSettings: TZMcpHubSettingsForm
       Height = 18
       Caption = '只保留监视与呈现所需的少量配置；工具试调 / 接入 / 回滚在高级工作台中'
       Font.Height = -11
+      Font.Quality = fqCleartypeNatural
       Font.Color = clGray
       ParentFont = False
     end
@@ -59,6 +62,7 @@ object ZMcpHubSettings: TZMcpHubSettingsForm
       Height = 18
       Caption = '呈现主题'
       Font.Height = -12
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
     end
@@ -87,6 +91,7 @@ object ZMcpHubSettings: TZMcpHubSettingsForm
       Height = 18
       Caption = '巡检间隔（秒，5–3600）'
       Font.Height = -12
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
     end
@@ -104,6 +109,7 @@ object ZMcpHubSettings: TZMcpHubSettingsForm
       Height = 18
       Caption = '每轮依次检查全部服务，间隔到期后自动开始下一轮'
       Font.Height = -11
+      Font.Quality = fqCleartypeNatural
       Font.Color = clGray
       ParentFont = False
     end
@@ -130,6 +136,7 @@ object ZMcpHubSettings: TZMcpHubSettingsForm
       Height = 18
       Caption = '数据路径（命令行固定）'
       Font.Height = -12
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
     end
@@ -141,6 +148,7 @@ object ZMcpHubSettings: TZMcpHubSettingsForm
       AutoSize = False
       Caption = '...'
       Font.Height = -11
+      Font.Quality = fqCleartypeNatural
       Font.Color = clGray
       ParentFont = False
       WordWrap = True
