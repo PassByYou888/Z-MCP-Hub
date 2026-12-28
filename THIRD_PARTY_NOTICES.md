@@ -26,14 +26,14 @@
 - **FastMD5 / MD5_Transform**: `dep/Z.MD5.pas`、`dep/Z.MD5_32.obj`、`dep/Z.MD5_64.obj`。32 位算法 Peter Sawatzki；64 位与 Rtlabs 版本 Copyright (C) 2018-2020 Ritlabs, SRL；Copyright (C) 2020-2025 Maxim Masiutin，LGPL-3.0-or-later（与 MPL-2.0 双许可）。
 - **Z.Cipher / Z.AES / Z.Int128**: 随闭包带入（`Z.Core` 的压缩/哈希引用），除 Blowfish 片段外为作者整理，GPL-3.0-or-later。
 
-### 1.3 光栅与图像闭包（`dep/Z.Agg.*`、`dep/Z.MemoryRaster.*`、`dep/Z.JLS.*`、`dep/Z.DrawEngine.pas`）
+### 1.3 光栅、渲染与 UI 控件的编译闭包（`dep/Z.Agg.*`、`dep/Z.MemoryRaster.*`、`dep/Z.JLS.*`、`dep/Z.DrawEngine.pas`、`dep/Z.DrawEngine.LCL.Image.pas`、`dep/Z.DrawEngine.UI.*.pas`）
 
 - **AGG / AggPasMod**: `dep/Z.Agg.*`，Copyright (C) 2002-2005 Maxim Shemanarev；Pascal port Copyright (c) 2005-2006 Milan Marusinec；AggPasMod fork Copyright (c) 2012-2017 Christian-W. Budde。Anti-Grain Geometry 2.4 Public License，全文 [`LICENSES/AGG-2.4.txt`](LICENSES/AGG-2.4.txt)。
 - **pascal_jls**: `dep/Z.JLS.*`，Copyright (c) 2018 zekiguven，MIT，见 [`LICENSES/MIT.txt`](LICENSES/MIT.txt)。CharLS 参考逻辑（BSD-3-Clause，Copyright (c) 2007, Jan de Vaan and Victor Derks）的归属说明保留。
 - **IJG**: `dep/Z.MemoryRaster.JPEG.*.pas`，Copyright (C) 1991-1998, Thomas G. Lane；IJG License，全文 [`LICENSES/IJG.txt`](LICENSES/IJG.txt)。
 - **libwebp 参考实现派生**: `dep/Z.MemoryRaster.WEBP.pas` 与 `Z.MemoryRaster.WEBP.*.inc`，Copyright (c) 2010, Google Inc.，BSD-3-Clause，全文 [`LICENSES/BSD-3-Clause-libwebp.txt`](LICENSES/BSD-3-Clause-libwebp.txt)。不得使用 Google 名称背书。
-- **Z.MemoryRaster / Z.DrawEngine 其它部分**: 作者编写的纯 Pascal 光栅与渲染代码，GPL-3.0-or-later。
-- **说明**: Z-MCP Hub 本身不渲染图像；这些单元只是 Z 底座闭包里随 `Z.UnicodeMixedLib` / `Z.Core` 传递依赖带入的编译闭包，由 pmmake.pms 的 `unitpath = 'src', 'dep'` 解析。
+- **Z.MemoryRaster / Z.DrawEngine / Z.DrawEngine.LCL.Image / Z.DrawEngine.UI.***: 作者编写的纯 Pascal 光栅、渲染与 UI 控件代码（`Z.DrawEngine.LCL.Image.pas` 与 12 个 `Z.DrawEngine.UI.*.pas` 于 v1.1.0 从同作者的 Z-Chart 仓库同步到 `dep/`，供运行呈现中心画布与 `TUIButton` 使用），GPL-3.0-or-later。
+- **说明**: Z-MCP Hub 的 LCL 宿主窗体与 Z.DrawEngine 画布均以源码形式包含在仓库中并随 GPL-3.0-or-later 分发；其余光栅/压缩/哈希单元是 Z 底座闭包里随 `Z.UnicodeMixedLib` / `Z.Core` 传递依赖带入的编译闭包，由 pmmake.pms 的 `unitpath = 'src', 'dep'` 解析。
 
 ### 1.4 开发与测试工具（不随仓库分发）
 

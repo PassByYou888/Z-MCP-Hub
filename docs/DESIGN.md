@@ -1,16 +1,17 @@
-# 设计说明（Z-MCP Hub 1.0.1）
+# 设计说明（Z-MCP Hub 1.1.0）
 
 ## 1. 设计原则
 
 1. **一套服务层，三端同构**：发现、体检、试调、配置、自检逻辑只写在 `src/Z.McpHub.*`，UI/CLI/MCP 都是薄宿主，避免三套行为漂移。
 2. **默认安全，写入可回滚**：任何磁盘写入都必须显式确认，先备份再原子替换；回滚按备份逐字节还原。
 3. **不硬编码机器路径**：套件目录、Z-AgentHub 配置、数据目录按「参数 → 环境变量 → 相对位置 → 盘符扫描」解析；UI 与日志对路径做脱敏。
-4. **UI 不阻塞**：耗时操作走 zShell 子进程 + 后台线程，主线程只做渲染；UI 与 CLI 共享数据目录以复用体检结果。
+4. **UI 不阻塞**：运行呈现中心的巡检放在后台线程 `TMonitorRoundThread`（经 `Synchronize` 回主线程刷新画布）；高级工作台的耗时操作走 zShell 子进程 + 后台线程；主线程只做渲染。
 5. **可脚本化、可被 AI 调用**：CLI 全部支持 `--json`；自举 MCP 服务暴露同一套操作，便于 Z-AgentHub 里的模型自助体检/接入。
 
 ## 2. 关键决策与理由
 
-- **UI 调 CLI 而不是进程内直调**：与 Z 系 UI 规范一致（主进程带子进程 zShell）；天然隔离 stdio 子进程读取线程与 LCL 主线程的异常；CLI 崩溃不影响 UI。
+- **v1.1.0 主界面采用混合路线（LCL 宿主 + Z.DrawEngine 画布）**：`DashboardForm.lfm/.pas` 承载窗体、DPI、画布与定时器；数据可视化由 `TZMcpHubBoard`（`TUIView`）与 Z.DrawEngine / Z-Chart 风格 token 绘制，满足大屏呈现密度，同时不违反 `.lfm+.pas` 成对与禁纯代码拼 UI 的约束。
+- **高级工作台保留 UI 调 CLI**：试调 / 接入 / 回滚仍走 zShell 子进程调用 `zmcphub-cli.exe --json`，隔离 stdio 子进程读取线程与 LCL 主线程异常；CLI 崩溃不影响 UI。
 - **自写 JSON（`Z.McpHub.Json`）**：只依赖 FPC RTL，键查找用手写 ASCII 比较，规避 GUI 进程里 LCL 接管 `AnsiCompareText` 后 `TStringList.IndexOf` / `SameText` 触发 `WideCompareText` 导致的 `EOSError (OS Code 6)` 句柄无效崩溃。
 - **手写字节级 `SameTextBytes` / `ASCIIKeyEqual`**：同上原因，`Z.McpHub.Store.ScanDir` 等热路径不使用 `TStringList.IndexOf`。
 - **配置写入采用 `sources.mcp_servers` 数组**：Z-AgentHub 实际配置结构；`Apply` 修改数组元素（已存在则更新、不存在则追加），并对整个配置文件先备份。
@@ -43,4 +44,4 @@
 
 - `selftest`（CLI / MCP 自检）：不依赖真实客户端配置，覆盖发现、体检、工具清单、试调、配置适配器 apply+rollback。
 - `tests/agenthub_e2e.py`：调用 Z-AgentHub 自身模块（`HubConfig.load`、`ToolRegistry`、`hub_mcp.add_stdio_mcp_tools`）在**临时副本配置**上完成端到端：add → preview → apply（备份）→ Z-AgentHub 识别 7 个 server、注册 11 个 `mcp__z-mcphub__*` 工具 → `registry.call` 两个工具 → rollback → 哈希逐字节还原；真实配置只读不改。
-- `scripts/ui_smoke.ps1`：真实窗口、真实点击按钮、按控件可用状态等待完成后 `PrintWindow` 截单窗口四张图。
+- `scripts/ui_smoke.ps1`：以键盘/控件消息驱动真实窗口（F5 两轮真实巡检 → 右键选服务 → F8 设置切深色并保存 → F11/Esc 全屏往返 → F6 停止 → 关闭），`PrintWindow` 截四张单窗口图并断言 `metrics.csv`、`events.log`、`ui.ini Dark=1`，输出 `UI_SMOKE_OK`。

@@ -1,19 +1,21 @@
 # Z-MCP Hub
 
-**Z 系 MCP 服务接入与调试中心** —— 把本机 ZToolBox 已安装工具与 Z-AgentHub 配置里散布的 MCP 服务集中发现、统一健康检查、在线试调工具、一键接入客户端（自动备份 + 可回滚），并以自举 MCP 服务（`zmcphub-mcp.exe`）把整套能力反哺给任意 MCP 客户端。
+**Z 系 MCP 服务运行呈现中心 + 接入调试中心** —— 主界面是一块可以长期挂在显示器上的「运行监视大屏」：集中发现本机 ZToolBox 与 Z-AgentHub 配置里散布的 MCP 服务，周期巡检并实时呈现 KPI、服务矩阵、健康分布、延迟趋势、选中服务详情和事件流；需要试调、接入或回滚时，再从「设置 → 高级工作台」进入原来的三栏调试台。全套能力同样提供命令行（`zmcphub-cli.exe`）与自举 MCP 服务（`zmcphub-mcp.exe`）。
 
-- 形态：**Lazarus/LCL 桌面工作台（`zmcphub-ui.exe`）+ 命令行（`zmcphub-cli.exe`）+ 自举 MCP stdio 服务（`zmcphub-mcp.exe`）**，三者共用同一服务层 `src/Z.McpHub.Service.pas`。
-- 版本：`1.0.1` ｜ MCP 协议：`2025-06-18` ｜ 平台：Windows x64（FPC + Lazarus/LCL，纯 Pascal，无 Delphi 依赖）
+- 形态：**Lazarus/LCL 宿主窗体 + Z.DrawEngine 自绘画布（`zmcphub-ui.exe`）+ 命令行（`zmcphub-cli.exe`）+ 自举 MCP stdio 服务（`zmcphub-mcp.exe`）**，三者共用同一服务层 `src/Z.McpHub.Service.pas`。
+- 版本：`1.1.0` ｜ MCP 协议：`2025-06-18` ｜ 平台：Windows x64（FPC + Lazarus/LCL，纯 Pascal，无 Delphi 依赖）
 - 许可：GPL-3.0-or-later（第三方见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [LICENSES/](LICENSES/)）
 - 主页：<https://zpascal.net/project.html?id=z-mcphub> ｜ 仓库：GitHub `PassByYou888/Z-MCP-Hub` ｜ Gitee `passbyyou888/Z-MCP-Hub`
 
 > **第一次接触它？** 先看 [docs/USER_GUIDE.md](docs/USER_GUIDE.md)——用大白话讲清楚它是干什么的、怎么点、怎么敲命令。
 
-![主界面 · 服务列表与详情](docs/screenshots/zmcphub-ui-main.png)
+![运行呈现中心 · 大屏监视](docs/screenshots/zmcphub-ui-monitoring.png)
 
 ## 1. 它是干什么的（给人类的一句话）
 
-Z 系工具各自带一个 **MCP 服务**（「插件小助手」）。**Z-AgentHub 是老板**，雇佣这些小助手让 AI 干活；**Z-MCP Hub 是总管 + 体检中心 + 接线员**：
+Z 系工具各自带一个 **MCP 服务**（「插件小助手」）。**Z-AgentHub 是老板**，雇佣这些小助手让 AI 干活；**Z-MCP Hub 是总管 + 体检中心 + 接线员 + 运行监视屏**：
+
+- **运行监视屏（v1.1.0 主界面）**：少量操作按钮（开始监测 / 停止监测 / 设置 / 大屏 / 关闭），重点是持续呈现运行状态——KPI、服务矩阵、健康分布、延迟趋势、选中服务详情、事件流；适合专门拿一块显示器长期跑着看；
 
 - **总管**：把散落在 ZToolBox、Z-AgentHub 配置、手工登记里的服务名单汇总去重（发现）；
 - **体检中心**：挨个握手点名，看谁在线、耗时多少、暴露几个工具；还能列出工具并在线试调一次；
@@ -48,27 +50,27 @@ Z-MCP Hub 用一个工作台把这条链路打通：**发现 → 健康检查 �
 
 ![三个入口怎么选](docs/images/06-choose-entry.png)
 
-- **桌面工作台 `zmcphub-ui.exe`**：第一次用、想看着列表点按钮。左栏服务表 + 右栏详情/工具/试调/日志，浅/深主题切换。
+- **桌面运行呈现中心 `zmcphub-ui.exe`**：打开就是大屏监视。浅色 Flux Workbench 适合白天桌面，深色监控大屏适合长时间挂屏；设置里可调巡检间隔、主题、自动开始、启动全屏；「高级工作台」保留原三栏调试台（工具清单、试调、接入、回滚、导出）。
 - **命令行 `zmcphub-cli.exe`**：写脚本、批量操作、接自动化；14 条子命令，全部支持 `--json`。
 - **自举 MCP `zmcphub-mcp.exe`**：让 AI 在会话里自助体检/接入；11 个 `mcphub_*` 工具 + 3 个提示模板。
 
 ## 4. 典型用法
 
-### 4.1 巡检与排障：5 步看清所有服务
+### 4.1 运行监视：把它放在一块显示器上
 
-![巡检与排障流程](docs/images/03-workflow-inspect-troubleshoot.png)
+![运行呈现中心：巡检数据怎么流到大屏](docs/images/07-runtime-presentation-center.png)
 
-1. 打开工作台，点「重新发现」；
-2. 点「健康检查全部服务」（首次约 35 秒，zsd 首次加载约 20 秒）；
-3. 看表格红绿与耗时，选中关心的服务看详情；
-4. 点「读取工具列表」，看它暴露哪些工具；
-5. 填 JSON 参数，点「调用选中工具」，结果和日志立即显示。
+1. 打开 `zmcphub-ui.exe`，自动发现服务，主界面显示 KPI、服务矩阵、健康分布、延迟趋势与事件流；
+2. 点 **「开始监测」（F5）**：后台线程按服务逐个执行 `initialize + tools/list`，不阻塞界面；每轮结束写入 `monitor\metrics.csv` 与 `monitor\events.log`；
+3. 点服务卡片（或按左右键）切换右侧「选中服务详情」；顶部显示运行状态、轮次、上次耗时、下次巡检倒计时；
+4. 点 **「设置」（F8）** 切换浅色 Flux Workbench / 深色监控大屏、巡检间隔（5–3600 秒）、启动自动开始、启动全屏；点 **「大屏」（F11）** 进入全屏长跑监视，Esc 退出；
+5. 点 **「停止监测」（F6）** 停止周期巡检；点 **「关闭」** 退出。需要试调/接入/回滚时，进「设置 → 高级工作台…」。
 
 ### 4.2 安全接入 Z-AgentHub：预览 → 备份 → 写入 → 可回滚
 
 ![安全接入流程](docs/images/04-workflow-safe-wiring.png)
 
-- 工作台上的三个按钮：**接入选中服务（备份 → 写入）** / **回滚最近一次接入** / **导出 mcpServers 片段**；
+- 工作台（以及「设置 → 高级工作台」）上的三个按钮：**接入选中服务（备份 → 写入）** / **回滚最近一次接入** / **导出 mcpServers 片段**；
 - 命令行必须带 `--confirm` 才会写；写前自动备份到数据目录 `backups\`，写后任何时刻可 `config rollback` 逐字节还原；
 - 已用真实 Z-AgentHub 端到端验证 10/10 通过（见 §10 验证摘要）。
 
@@ -88,32 +90,33 @@ Z-MCP Hub 用一个工作台把这条链路打通：**发现 → 健康检查 �
 - **Z-AgentHub 配置适配器**：`config preview` 只读生成前后差异与哈希；`config apply --confirm` 先备份原配置再写入 `sources.mcp_servers` 条目；`config rollback` 按备份逐字节还原；`config history` 查看备份历史。
 - **配置片段导出**：`export-snippet --server=<id>` 输出可直接粘贴到任意 MCP 客户端配置的 `mcpServers` 片段。
 - **自举 MCP 服务**：`zmcphub-mcp.exe` 以 stdio MCP 服务暴露 11 个 `mcphub_*` 工具（状态、列表、发现、体检、工具清单、试调、日志、配置预览/写入/回滚、片段导出），并附带 3 个提示模板（`wire_new_server` / `diagnose_server` / `inventory`）。
-- **桌面工作台**：LCL 单窗口三栏布局（服务列表 / 详情 / 工具与试调 / 日志），浅色 + 深色主题；耗时操作走 zShell 子进程调用 CLI，不阻塞界面；界面与日志中的本机绝对路径统一脱敏为 `<ZToolBox>`、`<Z-AgentHub>`、`<data>`。
+- **运行呈现中心（v1.1.0 新主界面）**：LCL 宿主窗体（`.lfm + .pas`）+ Z.DrawEngine 自绘画布（混合路线）。大屏包含：顶部品牌/实时时钟/状态胶囊/运行元信息；6 张 KPI（在线服务、异常服务、平均延迟、工具总数、巡检成功率、运行时长）；服务运行矩阵（状态点、延迟、传输/来源/工具数、延迟 sparkline、点击选中）；健康分布环图；延迟趋势折线图（平均/最大）；选中服务详情；运行事件流。只保留 5 个操作按钮：开始监测 / 停止监测 / 设置 / 大屏 / 关闭。支持 F5/F6/F8/F11/Esc/左右键、深浅双主题、`ui.ini` 配置持久化、`monitor\metrics.csv` 与 `monitor\events.log` 启动回放。
+- **高级工作台（保留）**：原 LCL 三栏调试台（服务列表 / 详情 / 工具与试调 / 日志），从「设置 → 高级工作台…」进入；耗时操作走 zShell 子进程调用 CLI，不阻塞界面；界面与日志中的本机绝对路径统一脱敏为 `<ZToolBox>`、`<Z-AgentHub>`、`<data>`。
 - **安全写入**：每次写入前自动备份到 `<data>\backups\`，写入为原子替换（临时文件 + 替换），回滚逐字节校验哈希。
 
 ## 6. 界面截图
 
-浅色主界面（11 个 MCP 服务已发现，详情区显示来源、命令、服务端版本）：
+浅色运行大屏（启动待机态：11 个 MCP 服务已发现，等待开始监测）：
 
-![主界面](docs/screenshots/zmcphub-ui-main.png)
+![运行大屏 · 启动待机](docs/screenshots/zmcphub-ui-main.png)
 
-健康检查完成（11/11 正常，含各服务耗时与工具数）：
+开始监测并完成两轮真实巡检（11/11 正常、113 个工具、延迟趋势与事件流已呈现，选中 Z.ImLang Workbench）：
 
-![健康检查](docs/screenshots/zmcphub-ui-health.png)
+![运行大屏 · 监测中](docs/screenshots/zmcphub-ui-monitoring.png)
 
-选中服务读取工具列表并显示工具描述：
+深色监控大屏（适合专门显示器长跑监视，选中 Z-FontStudio）：
 
-![工具列表](docs/screenshots/zmcphub-ui-tools.png)
+![运行大屏 · 深色主题](docs/screenshots/zmcphub-ui-dark.png)
 
-深色主题：
+设置弹窗（主题、巡检间隔、启动自动开始、启动全屏、只读数据路径、进入高级工作台）：
 
-![深色主题](docs/screenshots/zmcphub-ui-dark.png)
+![设置弹窗](docs/screenshots/zmcphub-ui-settings.png)
 
 ## 7. 快速开始
 
 ### 7.1 直接运行（发布 ZIP 解压后）
 
-发布包解压后目录为 `Z-MCP-Hub-1.0.1-win64\`，可执行文件在 `demos\lazarus\Binary\`，数据目录默认在其下 `data\`（首次运行自动创建 `backups\`、`generated\`、`selftest\`）。
+发布包解压后目录为 `Z-MCP-Hub-1.1.0-win64\`，可执行文件在 `demos\lazarus\Binary\`，数据目录默认在其下 `data\`（首次运行自动创建 `backups\`、`generated\`、`selftest\`）。
 
 ```powershell
 # 桌面工作台
@@ -192,10 +195,10 @@ CLI 完整说明见 [docs/CLI.md](docs/CLI.md)；自举 MCP 工具见 [docs/MCP_
 ## 9. 目录结构
 
 - `src/`：核心单元（`Z.McpHub.Json` / `Types` / `Store` / `Client` / `Config` / `Service` / `SelfMCP` / `Cli` / `Theme`）
-- `app/`：LCL 工作台窗体（`Z.McpHub.Form.pas/.lfm`）、`zmcphub-ui.lpr/.lpi/.manifest/.rc/.res`
+- `app/`：运行呈现主窗体 `Z.McpHub.DashboardForm.pas/.lfm`＋自绘大屏 `Z.McpHub.Board.pas`＋设置弹窗 `Z.McpHub.SettingsForm.pas/.lfm`＋高级工作台 `Z.McpHub.Form.pas/.lfm`＋`zmcphub-ui.lpr/.lpi/.manifest/.rc/.res`
 - `cli/`：命令行入口（`zmcphub-cli.lpr/.lpi`）
 - `mcp/`：自举 MCP stdio 服务入口（`zmcphub-mcp.lpr/.lpi`）
-- `dep/`：Z 系编译闭包（见 `THIRD_PARTY_NOTICES.md`）
+- `dep/`：Z 系编译闭包（含 Z.DrawEngine.LCL.Image 与 Z.DrawEngine.UI.* 单元；见 `THIRD_PARTY_NOTICES.md`）
 - `docs/`：产品/设计/架构/API/CLI/验证/使用指南文档，`docs/images/`（流程图/架构图），`docs/screenshots/`（界面截图）
 - `scripts/`：`build.ps1`、`smoke_test.ps1`、`package.ps1`、`capture_window.ps1`、`ui_smoke.ps1`、`make_diagrams.py`（流程图生成脚本）
 - `installer/`：安装与 Z-UpdateCenter 登记脚本
@@ -208,14 +211,14 @@ CLI 完整说明见 [docs/CLI.md](docs/CLI.md)；自举 MCP 工具见 [docs/MCP_
 - CLI 体检：`health --timeout=30` 结果 **11 ok / 0 failed**（zsd-studio、z-imlang、z-fontstudio、z-fontbuilder、z-iconstudio、z-updatecenter、zsearch、zwiki、zsd、ztts、zasr）。
 - 自检：`selftest` 通过（discover 11、health、tools/list、tools/call、config apply+rollback 闭环）。
 - 端到端：`tests/agenthub_e2e.py` 使用 Z-AgentHub 自身的 `HubConfig` + `ToolRegistry` 连接 `zmcphub-mcp.exe`，临时配置副本上完成 add → preview → apply → 识别 7 个 server 并注册 11 个 `mcp__z-mcphub__*` 工具 → `registry.call` 成功 → rollback 后哈希逐字节还原，**10/10 PASS**；真实 Z-AgentHub 配置未被修改。
-- UI：四张单窗口截图均由自动化点击真实控件后 `PrintWindow` 截取；`ui_audit.py dpi` 未达标 0 个；v1.0.1 修复了 5 处 8.25pt 字号与浅色次要文字对比度，全部正文 ≥9pt、次要文字对比度 ≥5.5:1（详见 `docs/UI_DESIGN.md`）。
+- UI（v1.1.0）：四张 1456×939（设置弹窗 596×495）单窗口截图由 `scripts/ui_smoke.ps1` 自动化键盘/控件操作后 `PrintWindow` 截取：启动待机 → F5 开始监测并真实完成 2 轮（11/11 正常、113 个工具、metrics.csv 2 行）→ 右键切换服务 → F8 设置切深色并保存（ui.ini `Dark=1`）→ F11 全屏 1456→1920→1446 恢复 → F6 停止 → WM_CLOSE 退出，输出 `UI_SMOKE_OK`。逐张目检无文字重叠/裁切、中文清晰，深浅主题对比度达标（详见 `docs/UI_DESIGN.md`）。
 
 详见 [docs/verification.md](docs/verification.md)。
 
 ## 11. 兼容性与更新
 
 - 平台：Windows 10/11 x64（已实测 Windows 11 环境）；高 DPI 感知（按 `ui-dpi-fix` 规范写入 manifest）；仅依赖系统自带 `zShell` 子进程机制与 Win32。
-- 不支持的平台：Linux/macOS 不在 1.0.x 范围（依赖 Windows 进程与路径约定）。
+- 不支持的平台：Linux/macOS 不在 1.x 范围（依赖 Windows 进程与路径约定）。
 - 更新：可登记进 Z-UpdateCenter（工具 id `z-mcphub`），安装脚本见 [installer/README.md](installer/README.md)。
 
 ## 12. 文档地图
@@ -223,13 +226,13 @@ CLI 完整说明见 [docs/CLI.md](docs/CLI.md)；自举 MCP 工具见 [docs/MCP_
 - [docs/USER_GUIDE.md](docs/USER_GUIDE.md)：给第一次使用的人——它是干什么的、怎么点、怎么敲命令、常见问题
 - [docs/PRODUCT.md](docs/PRODUCT.md)：产品定义、目标用户、与 Z-AgentHub 的分工
 - [docs/DESIGN.md](docs/DESIGN.md)：设计原则与关键决策
-- [docs/UI_DESIGN.md](docs/UI_DESIGN.md)：窗体、字号表、配色与对比度、状态清单、点击路径、评审记录
+- [docs/UI_DESIGN.md](docs/UI_DESIGN.md)：v1.1.0 混合路线、色板/字号、状态机、快捷键、点击路径、截图清单、评审记录
 - [docs/architecture.md](docs/architecture.md)：进程/模块架构与流程时序
 - [docs/MCP_API.md](docs/MCP_API.md)：自举 MCP 的 11 个工具与 3 个提示模板
 - [docs/MCP_INVENTORY.md](docs/MCP_INVENTORY.md)：发现来源与 11 个 Z 系服务清单
 - [docs/CLI.md](docs/CLI.md)：14 条子命令参数与输出
 - [docs/verification.md](docs/verification.md)：构建、体检、端到端与门禁实测记录
-- [docs/images/](docs/images/)：6 张面向人类的定位/架构/流程图（由 `scripts/make_diagrams.py` 生成）
+- [docs/images/](docs/images/)：7 张面向人类的定位/架构/流程图（由 `scripts/make_diagrams.py` 生成，含 `07-runtime-presentation-center.png`）
 
 ## 13. 许可与致谢
 
