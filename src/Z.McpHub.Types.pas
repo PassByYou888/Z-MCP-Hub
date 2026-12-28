@@ -12,7 +12,7 @@ uses
   SysUtils, Classes, Z.McpHub.Json;
 
 const
-  MCPHUB_VERSION = '1.0.0';
+  MCPHUB_VERSION = '1.0.1';
   MCPHUB_APP_NAME = 'Z-MCP Hub';
   MCPHUB_PROTOCOL = '2025-06-18';
 

@@ -53,7 +53,7 @@ begin
   Result.StatusBg := C(236, 240, 247);
   Result.TextPrimary := C(15, 23, 42);
   Result.TextSecondary := C(71, 85, 105);
-  Result.TextMuted := C(114, 129, 153);
+  Result.TextMuted := C(82, 96, 120);
   Result.Accent := C(67, 56, 202);
   Result.AccentSoft := C(224, 231, 255);
   Result.Success := C(21, 128, 61);

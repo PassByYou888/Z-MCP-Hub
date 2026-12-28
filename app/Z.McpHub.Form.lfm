@@ -54,10 +54,10 @@ object ZMcpHubForm: TZMcpHubForm
       Left = 71
       Top = 34
       Width = 240
-      Height = 16
+      Height = 18
       AutoSize = False
-      Caption = 'MCP CONTROL PLANE · 1.0.0'
-      Font.Height = -11
+      Caption = 'MCP CONTROL PLANE · 1.0.1'
+      Font.Height = -12
       Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
@@ -102,15 +102,15 @@ object ZMcpHubForm: TZMcpHubForm
       Tag = 1
     end
     object lblBadgeEngine: TLabel
-      Left = 994
+      Left = 974
       Top = 18
-      Width = 150
+      Width = 170
       Height = 24
       Alignment = taCenter
       Anchors = [akTop, akRight]
       AutoSize = False
       Caption = 'FPC · LCL · stdio MCP'
-      Font.Height = -11
+      Font.Height = -12
       Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
@@ -252,11 +252,11 @@ object ZMcpHubForm: TZMcpHubForm
     object lblLeftHint: TLabel
       Left = 136
       Top = 52
-      Width = 300
-      Height = 18
+      Width = 330
+      Height = 20
       AutoSize = False
       Caption = '来源：ZToolBox 已安装 · Z-AgentHub 配置 · 手动登记'
-      Font.Height = -11
+      Font.Height = -12
       Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
@@ -339,12 +339,12 @@ object ZMcpHubForm: TZMcpHubForm
     object lblLeftFoot: TLabel
       Left = 16
       Top = 676
-      Width = 420
-      Height = 24
+      Width = 440
+      Height = 26
       Anchors = [akLeft, akBottom]
       AutoSize = False
       Caption = '所有写入前自动备份到 data\backups\，可一键回滚。'
-      Font.Height = -11
+      Font.Height = -12
       Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
@@ -546,7 +546,7 @@ object ZMcpHubForm: TZMcpHubForm
       Width = 786
       Height = 116
       Anchors = [akLeft, akTop, akRight, akBottom]
-      Font.Height = -11
+      Font.Height = -12
       Font.Quality = fqCleartypeNatural
       Font.Name = 'Consolas'
       ParentFont = False
