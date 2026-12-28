@@ -1,11 +1,11 @@
 # 验证记录（Z-MCP Hub 1.1.0，2026-12-28）
 
-环境：Windows 11 x64（AIBASE5），Free Pascal / Lazarus（Release 模式），ZToolBox 已安装 17 个工具，Z-AgentHub 已配置 6 个 MCP 服务。以下为发布前实测证据（路径以占位符表示；测试均使用临时数据目录或临时配置副本）。
+环境：Windows 11 x64，Free Pascal / Lazarus（Release 模式），ZToolBox 已安装 17 个工具，Z-AgentHub 已配置 6 个 MCP 服务。以下为发布前实测证据（路径以占位符表示；测试均使用临时数据目录或临时配置副本）。
 
 ## 1. 构建
 
 ```
-Set-Location R:\Z-MCP-Hub
+在仓库根目录执行：
 pmmake pmmake.pms --build
 build ok (lpi, mode Release): ZMcpHubCli
 build ok (lpi, mode Release): ZMcpHubMcp
@@ -29,7 +29,7 @@ add → preview（before=6 / after=7）→ apply（含备份）→ 识别 7 个 
 
 ## 4. UI 证据（v1.1.0 运行呈现中心）
 
-- 构建产物重新编译后运行 `scripts/ui_smoke.ps1 -Suite G:\ZToolBox -AgentHubConfig R:\Z-AgentHub\z_agenthub.json -DataDir <临时目录>`：
+- 构建产物重新编译后运行 `scripts/ui_smoke.ps1 -Suite <ZToolBox 目录> -AgentHubConfig <Z-AgentHub 配置> -DataDir <临时目录>`：
   1. 启动浅色待机 → 截 `zmcphub-ui-main.png`；
   2. 发 F5 开始监测 → 轮询 `data\monitor\metrics.csv` 到 **2 条数据行**（耗时 80.7 s）→ 发 RIGHT 选中下一服务 → 截 `zmcphub-ui-monitoring.png`（11/11 正常、0 异常、113 工具、平均 3153 ms、最大 19672 ms、成功率 100%、2 轮）；
   3. 发 F8 打开设置弹窗 → 截 `zmcphub-ui-settings.png` → 点「深色监控大屏」→ 点「保存设置」→ 弹窗关闭，`ui.ini` 含 `Dark=1` → 发 RIGHT → 截 `zmcphub-ui-dark.png`；
@@ -40,10 +40,10 @@ add → preview（before=6 / after=7）→ apply（含备份）→ 识别 7 个 
 
 ## 5. 门禁检查
 
-- `check_submit_privacy.ps1 R:\Z-MCP-Hub`：**0 privacy violations**（370 text files）。
-- `check_md_layout.ps1 R:\Z-MCP-Hub`：**0 layout violations**（16 Markdown files）。
-- `audit_repo.py R:\Z-MCP-Hub`：LCL 工程设计文件合规（`designer+code`、纯代码工程 0）。
-- `ui_audit.py dpi`：未达标 0 个。
+- `check_submit_privacy.ps1 <仓库目录>`：**0 privacy violations**（约 370 text files）。
+- `check_md_layout.ps1 <仓库目录>`：**0 layout violations**（16 Markdown files）。
+- `audit_repo.py <仓库目录>`：PMMMAKE ok（target=3）；LCL ui_projects 1 `{designer+code: 1}`；DELPHI 0；纯代码工程 0。
+- `ui_audit.py dpi <仓库目录>`：LCL DPI/ClearType 审计工程 1 个，**未达标 0 个**（manifest + XPManifest 已写入 `.lpi`，新 `.lfm` 已补 Font.Quality）。
 
 ## 6. 已知限制
 
