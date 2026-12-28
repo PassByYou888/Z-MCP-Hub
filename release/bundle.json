@@ -1,0 +1,62 @@
+{
+  "project": {
+    "id": "z-mcphub",
+    "slug": "z-mcphub",
+    "title": "Z-MCP Hub — Z 系 MCP 服务接入与调试中心（桌面工作台 + CLI + 自举 MCP）",
+    "title_en": "Z-MCP Hub — Z-series MCP service discovery, health-check and wiring center (Desktop + CLI + self-hosted MCP)",
+    "summary": "集中发现 ZToolBox / Z-AgentHub 里的全部 MCP 服务，一键握手体检、查看工具清单与试调、预览并备份写入 Z-AgentHub 配置（可回滚），并以自举 MCP 服务把能力反哺给任意 MCP 客户端。",
+    "summary_en": "Discover every MCP server across ZToolBox and Z-AgentHub, run initialize + tools/list health checks, trial-call tools, preview and back up config wiring into Z-AgentHub with one-command rollback, and expose all of it through a self-hosted MCP stdio server.",
+    "product": "z-mcphub",
+    "category": "pascal",
+    "categories": ["tools", "dev", "agents", "pascal", "tools/desktop-apps"],
+    "repo": "https://github.com/PassByYou888/Z-MCP-Hub",
+    "gitee": "https://gitee.com/passbyyou888/Z-MCP-Hub",
+    "homepage": "https://github.com/PassByYou888/Z-MCP-Hub",
+    "tags": ["pascal", "freepascal", "lazarus", "lcl", "mcp", "mcp-hub", "mcp-client", "agent-tools", "z-agenthub", "ztoolbox", "cli", "windows", "desktop", "health-check", "tool-call"],
+    "caps": ["z-mcphub", "mcp-discovery", "mcp-health-check", "mcp-tool-call", "mcp-config-wiring", "config-rollback", "mcp-server", "cli", "desktop-workbench"],
+    "version": "1.0.0",
+    "license": "GPL-3.0-or-later",
+    "platform": "Windows x64 (Lazarus + FPC 3.2.2)"
+  },
+  "packages": [
+    {
+      "name": "Windows x64 成品包",
+      "desc": "便携发布包：zmcphub-ui.exe / zmcphub-cli.exe / zmcphub-mcp.exe + 全量源码、文档、脚本与安装器",
+      "platform": "Windows x64",
+      "version": "1.0.0",
+      "file": "dist/Z-MCP-Hub-1.0.0-win64.zip",
+      "links": [
+        {"kind": "github", "url": "https://github.com/PassByYou888/Z-MCP-Hub/releases/download/v1.0.0/Z-MCP-Hub-1.0.0-win64.zip", "label_zh": "GitHub 下载", "label_en": "GitHub download"},
+        {"kind": "gitee", "url": "https://gitee.com/passbyyou888/Z-MCP-Hub/releases/download/v1.0.0/Z-MCP-Hub-1.0.0-win64.zip", "label_zh": "Gitee 下载", "label_en": "Gitee download"}
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "name": "桌面工作台 · 一键发现/体检/试调 MCP 服务",
+      "desc": "Lazarus/LCL 单窗口工作台：左侧服务列表，右侧详情、工具列表、JSON 参数试调与操作日志；浅色/深色主题；接入 Z-AgentHub 自动备份可回滚。",
+      "platform": "Windows x64",
+      "command": "zmcphub-ui.exe",
+      "images": [
+        {"file": "../docs/screenshots/zmcphub-ui-main.png", "title": "主界面：11 个 MCP 服务已发现"},
+        {"file": "../docs/screenshots/zmcphub-ui-health.png", "title": "一键健康检查：11/11 正常"},
+        {"file": "../docs/screenshots/zmcphub-ui-tools.png", "title": "读取工具列表：zsd-studio 6 个工具"},
+        {"file": "../docs/screenshots/zmcphub-ui-dark.png", "title": "深色主题"}
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Free Pascal 3.2.2+ / Lazarus LCL",
+      "kind": "tool",
+      "desc": "仅从源码重新编译时需要；直接使用发布包内可执行文件不需要安装。",
+      "links": ["https://www.lazarus-ide.org/"]
+    }
+  ],
+  "images": [
+    {"file": "../docs/screenshots/zmcphub-ui-main.png", "title": "Z-MCP Hub 主界面", "title_en": "Z-MCP Hub main window"},
+    {"file": "../docs/screenshots/zmcphub-ui-health.png", "title": "健康检查 11/11 正常", "title_en": "Health check 11/11 ok"},
+    {"file": "../docs/screenshots/zmcphub-ui-tools.png", "title": "工具列表与试调", "title_en": "Tool list and trial call"},
+    {"file": "../docs/screenshots/zmcphub-ui-dark.png", "title": "深色主题", "title_en": "Dark theme"}
+  ]
+}
