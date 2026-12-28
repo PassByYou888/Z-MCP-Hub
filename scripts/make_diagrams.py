@@ -193,7 +193,7 @@ def d2():
     header(d, "系统架构：一套服务层，三个入口，一份数据目录",
            "桌面工作台、命令行、自举 MCP 都只是薄宿主；核心逻辑只在 src/Z.McpHub.*.pas，避免三端行为漂移")
     hosts = [
-        ("桌面工作台", "zmcphub-ui.exe", "Lazarus / LCL 单窗口 · 浅色 / 深色主题", ACCENT_SOFT, ACCENT),
+        ("桌面运行呈现中心", "zmcphub-ui.exe", "LCL 宿主 + Z.DrawEngine 画布 · 浅色 / 深色大屏", ACCENT_SOFT, ACCENT),
         ("命令行", "zmcphub-cli.exe", "14 条子命令 · 全部支持 --json 输出", BLUE_SOFT, BLUE),
         ("自举 MCP 服务", "zmcphub-mcp.exe", "stdio · 11 个 mcphub_* 工具 · 3 个提示模板", GREEN_SOFT, GREEN),
     ]
@@ -224,14 +224,14 @@ def d2():
         text(d, 636, yy + 5, m, 16, INK, bold=True)
         text(d, 636, yy + 26, ds, 13, SUB)
         yy += 56
-    text(d, 622, 622, "UI 经 zShell 子进程调用 CLI --json，不直连服务层", 15, ACCENT, bold=True)
+    text(d, 622, 622, "UI 直连统一服务层；高级工作台与 CLI / MCP 同源", 15, ACCENT, bold=True)
     # right column
     ty = card(d, 1120, 186, 420, 232, "数据来源（只读发现）", None, badge="只读", badge_fill=GREEN_SOFT, badge_color=GREEN)
     bullets(d, 1142, ty, ["ZToolBox 的 data/installed.json", "Z-AgentHub 配置的 sources.mcp_servers",
                           "手工登记 registry.json", "环境变量 ZTOOLBOX_ROOT / Z_AGENTAHUB_CONFIG"], 372, 15, gap=4)
     ty = card(d, 1120, 436, 420, 232, "写入与留存（先备份）", None, badge="可回滚", badge_fill=AMBER_SOFT, badge_color=AMBER)
-    bullets(d, 1142, ty, ["data/backups/<client>-<时间戳>.json", "data/history.json（操作审计）",
-                          "data/generated/（导出的片段）", "data/selftest/（自检报告）"], 380, 16, gap=4)
+    bullets(d, 1142, ty, ["data/backups/<client>-<时间戳>.json", "data/history.json 与 data/monitor/（metrics.csv、events.log）",
+                          "data/generated/（导出的片段）", "data/selftest/ 与 data/ui.ini（呈现中心设置）"], 380, 15, gap=4)
     # arrows
     arrow(d, (1070, 290), (1120, 290), color=GREEN, width=4, head=12)
     text(d, 1078, 258, "读", 15, GREEN, bold=True, anchor="ma")
@@ -245,14 +245,14 @@ def d2():
 # ---------------------------------------------------------------- 3 everyday workflow
 def d3():
     img, d = new_canvas()
-    header(d, "日常用法 ①　巡检与排障：5 步看清本机所有 MCP 服务",
-           "不知道哪个服务能连、暴露了什么工具、为什么在 Z-AgentHub 里不好用？按这条路径走一遍")
+    header(d, "日常用法 ①　盯住本机所有 MCP 服务：运行呈现中心 5 步看清",
+           "把 zmcphub-ui 放到一块显示器上：开始监测后看 KPI、服务矩阵、健康环图、延迟趋势与事件流")
     steps = [
-        ("1", "打开工作台", "双击 zmcphub-ui.exe\n或命令行 zmcphub-cli status", ACCENT_SOFT, ACCENT),
-        ("2", "重新发现", "合并 4 类来源并去重\n实测发现 11 个服务", BLUE_SOFT, BLUE),
-        ("3", "健康检查全部", "逐服务 initialize +\ntools/list；实测 11/11 正常", GREEN_SOFT, GREEN),
-        ("4", "定位异常或关心服务", "选中行看详情元信息\n「读取工具列表」看暴露工具", AMBER_SOFT, AMBER),
-        ("5", "填参数试调", "JSON 参数点击「调用选中工具」\n结果与日志直接显示", ACCENT_SOFT, ACCENT),
+        ("1", "打开运行呈现中心", "双击 zmcphub-ui.exe\n自动发现 11 个服务", ACCENT_SOFT, ACCENT),
+        ("2", "点「开始监测」(F5)", "逐服务 initialize +\ntools/list，约 35 秒一轮", GREEN_SOFT, GREEN),
+        ("3", "看运行大屏", "KPI / 矩阵 / 环图 /\n延迟趋势 / 事件流", BLUE_SOFT, BLUE),
+        ("4", "选中服务看详情", "点卡片或按左右键\n看来源、延迟、入口与错误", AMBER_SOFT, AMBER),
+        ("5", "需要试调时", "设置(F8) → 高级工作台\n工具清单 / 试调 / 接入 / 回滚", ACCENT_SOFT, ACCENT),
     ]
     x0, gap, bw, bh, y = 60, 22, 282, 250, 190
     for i, (n, t, ds, bf, bc) in enumerate(steps):
@@ -288,10 +288,10 @@ def d3():
     bullets(d, 874, 556, [
         "健康检查按服务逐个握手，首次全量约 35 秒；zsd 首次加载约 20 秒，属于正常现象",
         "耗时操作都在后台线程跑，界面不会卡死；按钮会禁用直到完成",
-        "体检结果、工具清单、试调结果都能在工作台、CLI、自举 MCP 三处得到一致结果",
-        "遇到失败：先看失败原因文本，再试调该服务工具，最后看操作日志定位",
+        "体检结果、工具清单、试调结果都能在大屏、CLI、自举 MCP 三处得到一致结果",
+        "遇到异常：先看事件流与详情底部错误，再进「高级工作台」试调该服务工具定位",
     ], 640, 17, gap=10)
-    footer(d, "工作台点击路径：重新发现 → 健康检查全部服务 → 选中服务 → 读取工具列表 → 调用选中工具；完整文字步骤见 docs/USER_GUIDE.md。")
+    footer(d, "点击路径：开始监测(F5) → 选卡片看详情 → 设置(F8) 换主题/间隔 → 高级工作台(F8 进入) → 读取工具列表 → 调用选中工具。")
     save(img, "03-workflow-inspect-troubleshoot.png")
 
 
@@ -410,13 +410,13 @@ def d6():
     header(d, "我该用哪个入口？三个入口，同一套能力、同一份数据",
            "不用背命令：挑一个最顺手的入口开始，另外两个随时可用、结果一致")
     cards = [
-        ("桌面工作台", "zmcphub-ui.exe", ACCENT_SOFT, ACCENT, "适合：第一次用、想看着列表点按钮、验收截图", [
-            "左侧服务表：服务 / 传输 / 健康 / 工具数",
-            "右侧详情：来源、命令、服务端版本",
-            "按钮：发现、主题、健康检查全部服务",
-            "按钮：读取工具列表、调用选中工具",
-            "按钮：接入、回滚、导出片段",
-        ], "点击路径：重新发现 → 健康检查全部服务 → 读取工具列表 → 调用选中工具"),
+        ("桌面运行呈现中心", "zmcphub-ui.exe", ACCENT_SOFT, ACCENT, "适合：一块显示器长跑监视服务运行状态，偶尔操作", [
+            "大屏：KPI / 服务矩阵 / 健康环图 / 延迟趋势 / 事件流",
+            "按钮：开始监测、停止监测、设置、大屏、关闭",
+            "双主题：浅色 Flux Workbench / 深色监控大屏",
+            "全屏 F11 长跑监视；左右键切换服务",
+            "高级工作台：工具清单、试调、接入、回滚",
+        ], "点击路径：开始监测(F5) → 点服务卡片 → 设置(F8) → 高级工作台"),
         ("命令行 CLI", "zmcphub-cli.exe", BLUE_SOFT, BLUE, "适合：写脚本、批量操作、接 CI / 自动化", [
             "14 条子命令，全部支持 --json",
             "status / discover / health / tools / call",
@@ -443,9 +443,59 @@ def d6():
         yy = bullets(d, x + 26, yy + 14, items, cw - 52, 16, gap=8)
         d.line([(x + 26) * S, (y + ch - 76) * S, (x + cw - 26) * S, (y + ch - 76) * S], fill=LINE, width=1 * S)
         wrap(d, x + 26, y + ch - 62, note, cw - 52, 15, SUB, lh=1.45)
-    footer(d, "三者共用 src/Z.McpHub.* 服务层和同一份 data 目录；工作台内部就是通过 zShell 子进程调用 zmcphub-cli.exe --json。")
+    footer(d, "三者共用 src/Z.McpHub.* 服务层和同一份 data 目录；桌面端主界面是 Z.DrawEngine 大屏，旧三栏调试台作为「高级工作台」保留。")
     save(img, "06-choose-entry.png")
 
 
+def d7():
+    img, d = new_canvas()
+    header(d, "运行呈现中心（v1.1.0）：巡检数据怎么流到大屏上",
+           "操作很少（开始 / 停止 / 设置 / 大屏 / 关闭），重点是让用户把它放在显示器上持续看运行状态")
+    # left column: sources
+    ty = card(d, 60, 186, 330, 190, "服务来源", "ZToolBox / Z-AgentHub", badge="只读发现", badge_fill=GREEN_SOFT, badge_color=GREEN)
+    bullets(d, 82, ty, ["11 个 MCP 服务", "113 个工具（实测）", "可附加 --suite / --agenthub-config"], 286, 16, gap=6)
+    ty = card(d, 60, 402, 330, 220, "巡检线程", "TMonitorRoundThread", badge="后台不卡 UI", badge_fill=BLUE_SOFT, badge_color=BLUE)
+    bullets(d, 82, ty, ["按服务逐个 HealthCheck(initialize + tools/list)", "记录 ok/fail、延迟 ms、工具数", "每轮结束汇总平均 / 最大延迟、总耗时"], 286, 15, gap=6)
+    arrow(d, (225, 376), (225, 402), color=SUB, width=4, head=12)
+
+    # middle: data + board
+    ty = card(d, 440, 186, 420, 372, "运行大屏 Board", "TZMcpHubBoard（Z.DrawEngine 自绘）", badge="核心画面", badge_fill=ACCENT_SOFT, badge_color=ACCENT)
+    bullets(d, 462, ty, ["顶部：品牌 / 时钟 / 状态胶囊 / 运行元信息",
+                         "6 张 KPI：在线、异常、平均延迟、工具总数、成功率、运行时长",
+                         "服务矩阵：状态点、延迟、来源、工具数、sparkline",
+                         "健康环图 + 延迟趋势折线图（平均 / 最大）",
+                         "选中服务详情：来源、延迟、工具数、入口、错误",
+                         "运行事件流：最近巡检事件与设置变更"],
+           372, 14, gap=4)
+    arrow(d, (390, 290), (440, 290), color=SUB, width=4, head=12)
+    arrow(d, (390, 500), (440, 420), color=SUB, width=4, head=12)
+
+    ty = card(d, 440, 578, 420, 226, "持久化与回放", "data\\ 目录", badge="重启可续看", badge_fill=AMBER_SOFT, badge_color=AMBER)
+    bullets(d, 462, ty, ["ui.ini：主题 / 间隔 / 自动开始 / 启动全屏",
+                         "metrics.csv：每轮时间、正常数、平均 / 最大延迟、耗时",
+                         "events.log：逐服务与每轮事件",
+                         "启动时回放最近 24 轮趋势与最近 30 条事件"], 372, 14, gap=4)
+    arrow(d, (650, 558), (650, 578), color=AMBER, width=3, head=12)
+    arrow(d, (860, 690), (1010, 690), color=SUB, width=3, head=12)
+
+    # right: presentation surfaces
+    ty = card(d, 1010, 186, 530, 270, "呈现层", "浅色 Flux Workbench / 深色监控大屏", badge="双主题", badge_fill=ACCENT_SOFT, badge_color=ACCENT)
+    bullets(d, 1032, ty, ["LCL 宿主窗体（.lfm + .pas）托管画布与定时器",
+                          "Z.DrawEngine + Z-Chart 风格 token 负责自绘",
+                          "TUIButton 仅保留 5 个按钮：开始 / 停止 / 设置 / 大屏 / 关闭",
+                          "F5 开始 · F6 停止 · F8 设置 · F11 全屏 · Esc 退出全屏 · 左右键切换",
+                          "窗口最小 1180×760；全屏适合长跑监视"], 486, 15, gap=6)
+    arrow(d, (860, 330), (1010, 330), color=ACCENT, width=4, head=12)
+
+    ty = card(d, 1010, 486, 530, 256, "人类怎么用它", "大屏监视 + 少量操作", badge="拿个显示器跑", badge_fill=GREEN_SOFT, badge_color=GREEN)
+    bullets(d, 1032, ty, ["打开即自动发现服务；点「开始监测」开始周期巡检",
+                          "盯着矩阵 / 环图 / 趋势 / 事件流看谁异常、谁变慢",
+                          "点卡片切换右侧详情；左右键也能切换",
+                          "设置里只改主题、间隔、自动开始、启动全屏",
+                          "需要试调 / 接入 / 回滚时，从「设置 → 高级工作台」进入旧三栏调试台"], 486, 15, gap=6)
+    footer(d, "截图：zmcphub-ui-main.png（浅色待机）· zmcphub-ui-monitoring.png（运行两轮）· zmcphub-ui-dark.png（深色大屏）· zmcphub-ui-settings.png（设置）")
+    save(img, "07-runtime-presentation-center.png")
+
+
 if __name__ == "__main__":
-    d1(); d2(); d3(); d4(); d5(); d6()
+    d1(); d2(); d3(); d4(); d5(); d6(); d7()

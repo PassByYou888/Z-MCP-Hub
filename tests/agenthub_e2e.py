@@ -118,7 +118,7 @@ def main() -> int:
                 payload_obj = json.loads(payload) if isinstance(payload, str) else payload
             except Exception:
                 payload_obj = {}
-            ok_status = isinstance(payload_obj, dict) and str(payload_obj.get("version", "")).startswith("1.0.") and payload_obj.get("ok") is True
+            ok_status = isinstance(payload_obj, dict) and str(payload_obj.get("version", "")).startswith("1.") and payload_obj.get("ok") is True
             check("Z-AgentHub calls mcphub_status", ok_status, str(payload)[:160])
             res2 = reg.call("mcp__z-mcphub__mcphub_list_servers", {})
             text2 = json.dumps(res2, ensure_ascii=False)

@@ -1,7 +1,7 @@
-# 打包 Z-MCP Hub 便携发布包：release\dist\Z-MCP-Hub-1.0.1-win64.zip（附 SHA-256 与字节数）
-# 用法：.\scripts\package.ps1 [-Version 1.0.1]
+# 打包 Z-MCP Hub 便携发布包：release\dist\Z-MCP-Hub-1.1.0-win64.zip（附 SHA-256 与字节数）
+# 用法：.\scripts\package.ps1 [-Version 1.1.0]
 param(
-  [string]$Version = '1.0.1'
+  [string]$Version = '1.1.0'
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -36,9 +36,12 @@ Get-ChildItem -LiteralPath $stage -Recurse -File -Force | Where-Object { $_.Exte
 # 校验关键文件
 foreach ($rel in @(
   'bin\zmcphub-cli.exe', 'bin\zmcphub-mcp.exe', 'bin\zmcphub-ui.exe',
+  'app\Z.McpHub.DashboardForm.lfm', 'app\Z.McpHub.DashboardForm.pas', 'app\Z.McpHub.Board.pas',
+  'app\Z.McpHub.SettingsForm.lfm', 'app\Z.McpHub.SettingsForm.pas',
   'app\Z.McpHub.Form.lfm', 'app\Z.McpHub.Form.pas', 'app\zmcphub-ui.lpi', 'app\zmcphub-ui.lpr',
-  'docs\screenshots\zmcphub-ui-main.png', 'docs\screenshots\zmcphub-ui-health.png',
-  'docs\screenshots\zmcphub-ui-tools.png', 'docs\screenshots\zmcphub-ui-dark.png',
+  'docs\screenshots\zmcphub-ui-main.png', 'docs\screenshots\zmcphub-ui-monitoring.png',
+  'docs\screenshots\zmcphub-ui-dark.png', 'docs\screenshots\zmcphub-ui-settings.png',
+  'docs\images\07-runtime-presentation-center.png',
   'docs\CLI.md', 'docs\MCP_API.md', 'installer\install.ps1', 'LICENSE', 'THIRD_PARTY_NOTICES.md'
 )) {
   if (-not (Test-Path -LiteralPath (Join-Path $stage $rel))) { throw "打包缺少文件: $rel" }

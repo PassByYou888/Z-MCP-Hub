@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 if ($PackageDir -eq '') { $PackageDir = Split-Path -Parent $PSScriptRoot }
 $id = 'z-mcphub'
 $name = 'Z-MCP Hub'
-$version = '1.0.1'
+$version = '1.1.0'
 $target = Join-Path $SuiteRoot ('tools\' + $id)
 New-Item -ItemType Directory -Force -Path $target | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $target 'bin') | Out-Null
