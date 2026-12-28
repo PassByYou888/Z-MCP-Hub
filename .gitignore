@@ -1,0 +1,28 @@
+# 构建与运行产物（不提交）
+Temp/
+*.exe
+*.res
+*.o
+*.ppu
+*.compiled
+*.lps
+*.log
+*.bak
+*.dcu
+
+# 运行时数据目录（备份、生成、自检临时目录）
+demos/lazarus/Binary/data/
+demos/lazarus/Binary/data/backups/
+demos/lazarus/Binary/data/generated/
+demos/lazarus/Binary/data/selftest/
+
+# 发布 ZIP 与本地测试产物
+release/dist/
+tests/__pycache__/
+tests/*.pyc
+*.zip
+
+# 说明：app/zmcphub-ui.res、app/zmcphub-ui.manifest 与 dep 内的 .RES 属于工程资源，强制纳入
+!app/zmcphub-ui.res
+!app/zmcphub-ui.manifest
+!dep/*.RES
