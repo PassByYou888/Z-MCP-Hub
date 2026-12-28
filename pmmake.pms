@@ -55,5 +55,8 @@ project ZMcpHubUI begin
              'src\Z.McpHub.Config.pas',
              'src\Z.McpHub.Service.pas',
              'src\Z.McpHub.Theme.pas',
-             'app\Z.McpHub.Form.pas';
+             'app\Z.McpHub.Board.pas',
+             'app\Z.McpHub.SettingsForm.pas',
+             'app\Z.McpHub.Form.pas',
+             'app\Z.McpHub.DashboardForm.pas';
 end

@@ -1,0 +1,32 @@
+object ZMcpHubDashboard: TZMcpHubDashboardForm
+  Left = 0
+  Top = 0
+  Caption = 'Z-MCP Hub · 运行呈现中心'
+  ClientHeight = 900
+  ClientWidth = 1440
+  Color = clBtnFace
+  Constraints.MinHeight = 760
+  Constraints.MinWidth = 1180
+  KeyPreview = True
+  Position = poScreenCenter
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnResize = FormResize
+  OnShow = FormShow
+  object imgBoard: TImage
+    Left = 0
+    Top = 0
+    Width = 1440
+    Height = 900
+    Align = alClient
+    OnMouseDown = imgBoardMouseDown
+    OnMouseMove = imgBoardMouseMove
+    OnMouseUp = imgBoardMouseUp
+  end
+  object tmrTick: TTimer
+    Interval = 500
+    OnTimer = tmrTickTimer
+  end
+end

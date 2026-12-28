@@ -1,0 +1,187 @@
+object ZMcpHubSettings: TZMcpHubSettingsForm
+  Left = 0
+  Top = 0
+  Caption = 'Z-MCP Hub · 设置'
+  ClientHeight = 456
+  ClientWidth = 580
+  Color = clBtnFace
+  Constraints.MinHeight = 456
+  Constraints.MinWidth = 580
+  Font.Height = -12
+  Font.Name = 'Microsoft YaHei UI'
+  Position = poMainFormCenter
+  ShowHint = False
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object pnlHead: TPanel
+    Left = 0
+    Top = 0
+    Width = 580
+    Height = 72
+    Align = alTop
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 240
+      Height = 24
+      Caption = '运行呈现中心 · 设置'
+      Font.Height = -18
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblSub: TLabel
+      Left = 24
+      Top = 42
+      Width = 480
+      Height = 18
+      Caption = '只保留监视与呈现所需的少量配置；工具试调 / 接入 / 回滚在高级工作台中'
+      Font.Height = -11
+      Font.Color = clGray
+      ParentFont = False
+    end
+  end
+  object pnlBody: TPanel
+    Left = 0
+    Top = 72
+    Width = 580
+    Height = 316
+    Align = alTop
+    Color = clBtnFace
+    ParentBackground = False
+    TabOrder = 1
+    object lblTheme: TLabel
+      Left = 28
+      Top = 16
+      Width = 120
+      Height = 18
+      Caption = '呈现主题'
+      Font.Height = -12
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object rbLight: TRadioButton
+      Left = 28
+      Top = 40
+      Width = 150
+      Height = 22
+      Caption = '浅色 Flux Workbench'
+      TabOrder = 0
+      OnClick = rbThemeClick
+    end
+    object rbDark: TRadioButton
+      Left = 200
+      Top = 40
+      Width = 190
+      Height = 22
+      Caption = '深色监控大屏'
+      TabOrder = 1
+      OnClick = rbThemeClick
+    end
+    object lblInterval: TLabel
+      Left = 28
+      Top = 84
+      Width = 200
+      Height = 18
+      Caption = '巡检间隔（秒，5–3600）'
+      Font.Height = -12
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object edInterval: TEdit
+      Left = 28
+      Top = 108
+      Width = 96
+      Height = 24
+      TabOrder = 2
+    end
+    object lblIntervalHint: TLabel
+      Left = 140
+      Top = 112
+      Width = 360
+      Height = 18
+      Caption = '每轮依次检查全部服务，间隔到期后自动开始下一轮'
+      Font.Height = -11
+      Font.Color = clGray
+      ParentFont = False
+    end
+    object cbAutoStart: TCheckBox
+      Left = 28
+      Top = 152
+      Width = 300
+      Height = 22
+      Caption = '启动时自动开始监测'
+      TabOrder = 3
+    end
+    object cbFullScreen: TCheckBox
+      Left = 28
+      Top = 184
+      Width = 360
+      Height = 22
+      Caption = '启动时进入全屏大屏（F11 切换，Esc 退出）'
+      TabOrder = 4
+    end
+    object lblPathsTitle: TLabel
+      Left = 28
+      Top = 222
+      Width = 160
+      Height = 18
+      Caption = '数据路径（命令行固定）'
+      Font.Height = -12
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPaths: TLabel
+      Left = 28
+      Top = 246
+      Width = 520
+      Height = 48
+      AutoSize = False
+      Caption = '...'
+      Font.Height = -11
+      Font.Color = clGray
+      ParentFont = False
+      WordWrap = True
+    end
+  end
+  object pnlFoot: TPanel
+    Left = 0
+    Top = 388
+    Width = 580
+    Height = 68
+    Align = alBottom
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object btnAdvanced: TButton
+      Left = 24
+      Top = 18
+      Width = 224
+      Height = 32
+      Caption = '高级工作台（工具试调 / 接入 / 回滚）…'
+      TabOrder = 0
+      OnClick = btnAdvancedClick
+    end
+    object btnCancel: TButton
+      Left = 356
+      Top = 18
+      Width = 88
+      Height = 32
+      Caption = '取消'
+      TabOrder = 1
+      OnClick = btnCancelClick
+    end
+    object btnOk: TButton
+      Left = 456
+      Top = 18
+      Width = 100
+      Height = 32
+      Caption = '保存设置'
+      Default = True
+      TabOrder = 2
+      OnClick = btnOkClick
+    end
+  end
+end

@@ -7,7 +7,7 @@ program zmcphub_ui;
 
 uses
   SysUtils, Interfaces, Forms, Classes, Dialogs,
-  Z.McpHub.Form;
+  Z.McpHub.DashboardForm;
 {$R *.res}
 
 procedure LogUiError(E: Exception);
@@ -47,7 +47,7 @@ begin
   Application.Initialize;
   Application.Title := 'Z-MCP Hub';
   try
-    Application.CreateForm(TZMcpHubForm, ZMcpHubForm);
+    Application.CreateForm(TZMcpHubDashboardForm, ZMcpHubDashboard);
   except
     on E: Exception do
       begin
@@ -56,6 +56,6 @@ begin
         Halt(1);
       end;
   end;
-  Application.OnException := ZMcpHubForm.DoException;
+  Application.OnException := ZMcpHubDashboard.DoException;
   Application.Run;
 end.
