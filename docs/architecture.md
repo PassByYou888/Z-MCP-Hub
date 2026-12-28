@@ -1,0 +1,84 @@
+# 架构说明（Z-MCP Hub 1.0.0）
+
+## 1. 总览
+
+Z-MCP Hub 是「一个服务层 + 三个宿主入口」的结构：
+
+```
+                 zmcphub-ui.exe (Lazarus/LCL 工作台)
+                        │  zShell 子进程（不阻塞 UI 线程）
+                        ▼
+                 zmcphub-cli.exe (命令行，--json 可编程)
+                        │
+                        ▼
+   ┌──────────── Z.McpHub.Service (服务层) ────────────┐
+   │  Store(发现/登记)  Client(stdio MCP)  Config(适配) │
+   │  Json(自写 JSON)   Types(模型)        Theme(UI)    │
+   └────────────────────────────────────────────────────┘
+                        ▲
+                 zmcphub-mcp.exe (stdio MCP 自举服务)
+                        ▲
+             任意 MCP 客户端（Z-AgentHub 等）
+```
+
+- **UI → CLI**：工作台的所有耗时动作（发现、体检、读工具、试调、配置预览/写入/回滚）都通过 `Z.ShellRunner`（zShell）以子进程方式调用 `zmcphub-cli.exe --json`，UI 线程只负责渲染结果，符合“主进程带子进程 zShell”的 Z 系 UI 规范。
+- **CLI → 服务层**：`Z.McpHub.Cli` 解析参数并调用 `Z.McpHub.Service`，输出文本或 JSON。
+- **MCP → 服务层**：`Z.McpHub.SelfMCP` 实现 MCP stdio 循环（换行分隔 JSON-RPC 2.0），把 `tools/call` 映射到与 CLI 相同的服务方法。
+
+## 2. 单元职责
+
+- `src/Z.McpHub.Json.pas`：轻量 JSON 值类型（对象用有序键数组保存；键查找为手写 ASCII 小写比较，避免 GUI 进程中 LCL 的 UTF8 比较回调）。
+- `src/Z.McpHub.Types.pas`：常量（`MCPHUB_VERSION='1.0.0'`、`MCPHUB_PROTOCOL='2025-06-18'`）、`TMCPServerEntry`、`TMCPToolDef`、`TMcpHubResult`、Win32 命令行参数转义 `BuildCmdLine`。
+- `src/Z.McpHub.Store.pas`：发现与登记。负责套件目录探测（命令行 → 可执行文件相对路径 → `ZTOOLBOX_ROOT` → 本机盘符扫描的 `ZToolBox\data\installed.json`）、读取 `installed.json` 与 Z-AgentHub 配置 `sources.mcp_servers`、加载/保存手工登记 `registry.json`、合并去重、计算 `wired_clients`、维护 `backups\history.json`。
+- `src/Z.McpHub.Client.pas`：stdio MCP 客户端。启动服务子进程（`CreateProcess` + 管道），发送 `initialize` → `notifications/initialized` → `tools/list` / `tools/call`，按超时等待响应（读取线程 + 事件），返回结果或超时/错误文本。
+- `src/Z.McpHub.Config.pas`：客户端配置适配器（目前 `z-agenthub`）。`Preview` 只读计算 before/after；`Apply` 需 `confirm=true`，先生成 `backups\<client>-<stamp>.json` 备份，再写临时文件并替换，最后追加 `history.json` 记录；`Rollback` 取最近可用备份还原并记录；`History` 列出记录；`ResolvePath` 解析路径（参数 → `Z_AGENTHUB_CONFIG` → 套件内约定位置）。
+- `src/Z.McpHub.Service.pas`：统一服务接口：`Status`、`ListServersJSON`、`Reload`、`HealthCheck`、`ListToolsJSON`、`CallTool`、`ConfigPreview`、`ConfigApply`、`ConfigRollback`、`ConfigHistory`、`ExportSnippet`、`AddManual`、`RemoveManual`、`SelfTest`、`GetLog`。持有内存日志供 `mcphub_get_log` / UI 使用。
+- `src/Z.McpHub.SelfMCP.pas`：自举 MCP 服务（11 个 `mcphub_*` 工具、3 个 prompts、`resources/list` 空）。
+- `src/Z.McpHub.Cli.pas`：命令行解析与文本输出。
+- `src/Z.McpHub.Theme.pas`：浅色/深色主题调色板与控件应用。
+- `app/Z.McpHub.Form.pas/.lfm`：LCL 窗体（设计期 `.lfm` + 代码成对）。后台任务线程 `TZHubTask` 调 CLI；界面路径经 `MaskPaths` 脱敏。
+
+## 3. 关键流程
+
+### 3.1 发现
+
+`Store.Reload` 依次读取 ZToolBox `installed.json`（按工具应用目录探测 `*-mcp.exe`）、Z-AgentHub 配置 `sources.mcp_servers`、`ZMCPHUB_SCAN_DIRS` 与手工 `registry.json`，按 id/命令行去重合并；每个条目记录 `source`、`wired_clients`、默认超时与风险等级。
+
+### 3.2 健康检查
+
+`Service.HealthCheck` 对每个服务（或指定 `server_id`）调用 `TMcpHubClient` 完成 `initialize` + `tools/list`，记录 `health`（`ok`/`fail`）、`health_ms`、`health_error`、`server_name`、`server_version`、`protocol`、`tool_count`、`last_checked`；结果写回服务列表并返回汇总（`checked / ok_count / fail_count / results[]`）。
+
+### 3.3 工具试调
+
+`ListToolsJSON(server_id)` 新建一次客户端会话取 `tools/list`；`CallTool(server_id, tool, argsJSON, timeout)` 调 `tools/call`，返回原始 JSON 文本与是否成功。
+
+### 3.4 配置接入与回滚
+
+- `Preview(client, path, server_id)`：读配置 → 找 `sources.mcp_servers`（不存在则提示）→ 构造新增/更新后的数组 → 输出 `before_count / after_count / entry`。
+- `Apply(... confirm=true)`：备份 → 修改 → 原子替换 → 写历史。
+- `Rollback(client, path)`：读 `history.json`，取最近一条可用 `apply` 备份 → 还原 → 记录 `rollback`。
+
+### 3.5 UI 任务模型
+
+按钮点击 → 禁用界面并显示忙碌提示 → 线程启动 `zmcphub-cli.exe --json ...`（`TZHubTask` 捕获 stdout）→ 完成后 `Queue` 回主线程 `TaskDone`：刷新表格/详情、显示结果 JSON、写操作日志。整个过程不阻塞 LCL 消息循环。
+
+## 4. 数据与文件
+
+- `<data-dir>\registry.json`：手工登记服务。
+- `<data-dir>\backups\<client>-<stamp>.json`：配置备份；`history.json` 记录每次 apply/rollback。
+- `<data-dir>\generated\`：`export-snippet` 生成的片段文件。
+- `<data-dir>\selftest\`：自检临时配置副本。
+- 默认数据目录：`<三端可执行文件所在目录>\data`（即 `demos\lazarus\Binary\data`），三端共享，因此 CLI 体检结果 UI 可直接读到。
+
+## 5. 隐私与安全
+
+- 代码与脚本不含硬编码盘符路径；套件目录按多级回退解析。
+- UI 详情、结果预览与日志经 `MaskPaths` 把套件/客户端/数据目录替换为 `<ZToolBox>`、`<Z-AgentHub>`、`<data>`。
+- 配置写入必须 `--confirm` / `confirm=true`，且始终先备份；回滚可逐字节还原。
+- 自检与端到端测试只操作临时副本配置，不改真实 Z-AgentHub 配置。
+
+## 6. 已知边界
+
+- 配置适配器只实现 `z-agenthub`。
+- MCP 传输只实现 stdio；`http` 传输字段预留在模型中，未实现客户端会话。
+- `zmcphub-mcp` 仅依赖服务层，不依赖 LCL，可被无桌面环境的客户端拉起。
