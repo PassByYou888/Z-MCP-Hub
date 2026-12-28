@@ -1,0 +1,59 @@
+# Z-MCP Hub project definition for PascalMake (pmmake).
+# All paths are relative to this script; no drive letters or machine paths.
+# Build: pmmake --dry-run | pmmake | pmmake --build
+
+defaults begin
+  modes       = Release, Debug;
+  debuginfo   = on;
+  optimize    = 2;
+  defaultmode = Release;
+  unitpath    = 'src', 'dep';
+  output      = 'demos\lazarus\Binary';
+  intdir      = 'Temp\dcu\ZMcpHub';
+  emitpaths   = off;
+end
+
+project ZMcpHubCli begin
+  kind     = console;
+  apptype  = console;
+  requires = 'FCL';
+  source   = 'cli\zmcphub-cli.lpr';
+  unit     = 'src\Z.McpHub.Json.pas',
+             'src\Z.McpHub.Types.pas',
+             'src\Z.McpHub.Store.pas',
+             'src\Z.McpHub.Client.pas',
+             'src\Z.McpHub.Config.pas',
+             'src\Z.McpHub.Service.pas',
+             'src\Z.McpHub.Cli.pas';
+end
+
+project ZMcpHubMcp begin
+  kind     = console;
+  apptype  = console;
+  requires = 'FCL';
+  source   = 'mcp\zmcphub-mcp.lpr';
+  intdir   = 'Temp\dcu\ZMcpHubMcp';
+  unit     = 'src\Z.McpHub.Json.pas',
+             'src\Z.McpHub.Types.pas',
+             'src\Z.McpHub.Store.pas',
+             'src\Z.McpHub.Client.pas',
+             'src\Z.McpHub.Config.pas',
+             'src\Z.McpHub.Service.pas',
+             'src\Z.McpHub.SelfMCP.pas';
+end
+
+project ZMcpHubUI begin
+  kind     = lcl;
+  apptype  = gui;
+  requires = 'LCL', 'LazUtils', 'FCL';
+  source   = 'app\zmcphub-ui.lpr';
+  intdir   = 'Temp\dcu\ZMcpHubUI';
+  unit     = 'src\Z.McpHub.Json.pas',
+             'src\Z.McpHub.Types.pas',
+             'src\Z.McpHub.Store.pas',
+             'src\Z.McpHub.Client.pas',
+             'src\Z.McpHub.Config.pas',
+             'src\Z.McpHub.Service.pas',
+             'src\Z.McpHub.Theme.pas',
+             'app\Z.McpHub.Form.pas';
+end
