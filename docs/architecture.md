@@ -77,6 +77,8 @@ sequenceDiagram
 
 ## 3. 关键流程
 
+![运行状态机与数据落盘](images/10-runtime-state-machine.png)
+
 ### 3.1 发现
 
 `Store.Reload` 依次读取 ZToolBox `installed.json`（按工具应用目录探测 `*-mcp.exe`）、Z-AgentHub 配置 `sources.mcp_servers`、`ZMCPHUB_SCAN_DIRS` 与手工 `registry.json`，按 id/命令行去重合并；每个条目记录 `source`、`wired_clients`、默认超时与风险等级。

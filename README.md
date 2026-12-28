@@ -22,6 +22,12 @@ Z 系工具各自带一个 **MCP 服务**（「插件小助手」）。**Z-Agent
 - **接线员**：要把某服务接进 Z-AgentHub 时，先给交接单（预览），你确认才写、写前自动备份、写错可撤销（回滚）；
 - **翻译官**：导出标准 `mcpServers` 片段，给 LM Studio、Claude Desktop、VS Code 等任意标准 MCP 客户端用。
 
+### 为什么主界面是「运行状态呈现中心」而不是操作台
+
+![需求重定位：从接入调试台到运行状态呈现中心](docs/images/09-requirement-shift-to-presentation-center.png)
+
+用户会把它开在专门显示器上长期看运行状态，而不是频繁点按钮。于是 v1.1.0 把主界面重排为「运行状态呈现中心」（5 个常驻按钮），试调、安全接入、回滚、导出仍完整保留在「设置 → 高级工作台」；旧能力不删，只调整主次。
+
 ### 它和 Z-AgentHub 的关系（不替代、不重复）
 
 ![Z-MCP Hub 和 Z-AgentHub 的关系](docs/images/01-positioning-vs-agenthub.png)
@@ -59,6 +65,10 @@ Z-MCP Hub 用一个工作台把这条链路打通：**发现 → 健康检查 �
 ### 4.1 运行监视：把它放在一块显示器上
 
 ![运行呈现中心：巡检数据怎么流到大屏](docs/images/07-runtime-presentation-center.png)
+
+![运行呈现中心：主界面信息架构](docs/images/08-presentation-center-architecture.png)
+
+![运行状态机：从待机到长跑监测](docs/images/10-runtime-state-machine.png)
 
 1. 打开 `zmcphub-ui.exe`，自动发现服务，主界面显示 KPI、服务矩阵、健康分布、延迟趋势与事件流；
 2. 点 **「开始监测」（F5）**：后台线程按服务逐个执行 `initialize + tools/list`，不阻塞界面；每轮结束写入 `monitor\metrics.csv` 与 `monitor\events.log`；
@@ -199,8 +209,8 @@ CLI 完整说明见 [docs/CLI.md](docs/CLI.md)；自举 MCP 工具见 [docs/MCP_
 - `cli/`：命令行入口（`zmcphub-cli.lpr/.lpi`）
 - `mcp/`：自举 MCP stdio 服务入口（`zmcphub-mcp.lpr/.lpi`）
 - `dep/`：Z 系编译闭包（含 Z.DrawEngine.LCL.Image 与 Z.DrawEngine.UI.* 单元；见 `THIRD_PARTY_NOTICES.md`）
-- `docs/`：产品/设计/架构/API/CLI/验证/使用指南文档，`docs/images/`（流程图/架构图），`docs/screenshots/`（界面截图）
-- `scripts/`：`build.ps1`、`smoke_test.ps1`、`package.ps1`、`capture_window.ps1`、`ui_smoke.ps1`、`make_diagrams.py`（流程图生成脚本）
+- `docs/`：产品/设计/架构/API/CLI/验证/使用指南文档，`docs/images/`（流程图/架构图），`docs/diagrams/`（Z.ImLang `.ims` 图示源码），`docs/screenshots/`（界面截图）
+- `scripts/`：`build.ps1`、`smoke_test.ps1`、`package.ps1`、`capture_window.ps1`、`ui_smoke.ps1`、`make_diagrams.py`（01–07 流程图）、`render_imlang_diagrams.ps1`（08–11 Z.ImLang 图示）
 - `installer/`：安装与 Z-UpdateCenter 登记脚本
 - `tests/`：`agenthub_e2e.py`（真实 Z-AgentHub 配置副本端到端验证）
 - `pmmake.pms`：PascalMake 工程定义（三工程：ZMcpHubCli / ZMcpHubMcp / ZMcpHubUI）
@@ -232,7 +242,11 @@ CLI 完整说明见 [docs/CLI.md](docs/CLI.md)；自举 MCP 工具见 [docs/MCP_
 - [docs/MCP_INVENTORY.md](docs/MCP_INVENTORY.md)：发现来源与 11 个 Z 系服务清单
 - [docs/CLI.md](docs/CLI.md)：14 条子命令参数与输出
 - [docs/verification.md](docs/verification.md)：构建、体检、端到端与门禁实测记录
-- [docs/images/](docs/images/)：7 张面向人类的定位/架构/流程图（由 `scripts/make_diagrams.py` 生成，含 `07-runtime-presentation-center.png`）
+- [docs/images/](docs/images/)：11 张面向人类的图——`01–07` 由 `scripts/make_diagrams.py` 生成，`08–11` 由 **Z.ImLang 图片描述语言**脚本生成（源码在 [docs/diagrams/](docs/diagrams/)，渲染脚本 `scripts/render_imlang_diagrams.ps1`）
+  - `08-presentation-center-architecture.png`：主界面六区块信息架构与 5 个操作按钮
+  - `09-requirement-shift-to-presentation-center.png`：从接入调试台到运行状态呈现中心的需求重定位
+  - `10-runtime-state-machine.png`：运行状态机、首轮单点与数据文件落盘
+  - `11-center-tool-design-checklist.png`：中心性工具设计 10 问检查单（可复用）
 
 ## 13. 许可与致谢
 
