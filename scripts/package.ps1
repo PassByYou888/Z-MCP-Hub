@@ -32,7 +32,7 @@ foreach ($f in @('pmmake.pms', 'README.md', 'README_en.md', 'LICENSE', 'CHANGELO
 }
 # 清理构建残留、临时目录、运行时数据与测试缓存
 Get-ChildItem -LiteralPath $stage -Recurse -Directory -Force | Where-Object { $_.Name -in @('Temp', '__pycache__', 'data', 'dist') } | Sort-Object { $_.FullName.Length } -Descending | ForEach-Object { Remove-Item -Recurse -Force -LiteralPath $_.FullName }
-Get-ChildItem -LiteralPath $stage -Recurse -File -Force | Where-Object { $_.Extension -in @('.log', '.o', '.ppu', '.compiled', '.lps', '.dcu', '.bak', '.pyc') -or $_.Name -eq '.gitignore' } | Remove-Item -Force -LiteralPath $_.FullName
+Get-ChildItem -LiteralPath $stage -Recurse -File -Force | Where-Object { $_.Extension -in @('.log', '.o', '.ppu', '.compiled', '.lps', '.dcu', '.bak', '.pyc') -or $_.Name -eq '.gitignore' } | ForEach-Object { Remove-Item -Force -LiteralPath $_.FullName }
 # 校验关键文件
 foreach ($rel in @(
   'bin\zmcphub-cli.exe', 'bin\zmcphub-mcp.exe', 'bin\zmcphub-ui.exe',
