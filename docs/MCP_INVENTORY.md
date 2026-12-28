@@ -1,6 +1,6 @@
 # MCP 服务清单与发现来源（参考环境实测，2026-12-28）
 
-本文档记录 Z-MCP Hub 1.0.0 的发现逻辑与在作者开发机（Windows 11 x64，ZToolBox + Z-AgentHub 已安装）上实测发现的 11 个 MCP 服务。不同机器上安装的 Z 系工具不同，`discover` 的输出会随之变化。
+本文档记录 Z-MCP Hub 1.0.1 的发现逻辑与在作者开发机（Windows 11 x64，ZToolBox + Z-AgentHub 已安装）上实测发现的 11 个 MCP 服务。不同机器上安装的 Z 系工具不同，`discover` 的输出会随之变化。
 
 ## 1. 发现来源与合并规则
 
@@ -58,4 +58,4 @@ zmcphub-cli.exe call z-iconstudio iconstudio_selfcheck --args={}
 ## 5. Z-AgentHub 接入现状（参考机器）
 
 - `sources.mcp_servers` 原有 6 项：`zsearch`、`zwiki`、`imlang`、`zsd`、`ztts`、`zasr`。
-- Z-MCP Hub 在 1.0.0 交付时**只在临时副本配置上验证了端到端写入与回滚**，未改动真实 Z-AgentHub 配置；需要接入时在 UI 点「接入选中服务到 Z-AgentHub（备份 → 写入）」或执行 `config preview` + `config apply --confirm`，可随时 `config rollback`。
+- Z-MCP Hub 在 1.0.1 交付时**只在临时副本配置上验证了端到端写入与回滚**，未改动真实 Z-AgentHub 配置；需要接入时在 UI 点「接入选中服务到 Z-AgentHub（备份 → 写入）」或执行 `config preview` + `config apply --confirm`，可随时 `config rollback`。

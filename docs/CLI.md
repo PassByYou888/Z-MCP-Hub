@@ -1,4 +1,4 @@
-# Z-MCP Hub CLI 参考（`zmcphub-cli.exe` 1.0.0）
+# Z-MCP Hub CLI 参考（`zmcphub-cli.exe` 1.0.1）
 
 CLI 与桌面工作台、自举 MCP 服务共用服务层 `src/Z.McpHub.Service.pas`，所有命令都支持全局选项，输出默认为人类可读文本，加 `--json` 输出机器可读 JSON（单行）。
 

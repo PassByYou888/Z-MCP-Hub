@@ -2,7 +2,7 @@
 
 ## 方式一：解压即用（便携）
 
-1. 下载 `Z-MCP-Hub-1.0.0-win64.zip` 并解压到任意可写目录；
+1. 下载 `Z-MCP-Hub-1.0.1-win64.zip` 并解压到任意可写目录；
 2. 直接运行 `demos\lazarus\Binary\zmcphub-ui.exe`（工作台）或 `zmcphub-cli.exe`（命令行）；
 3. `bin\` 下是同三个可执行文件的副本，供安装脚本使用。
 
@@ -20,7 +20,7 @@ powershell -File installer\install.ps1 -SuiteRoot "<ZToolBox 套件根目录>"
 
 1. 把 `zmcphub-cli.exe`、`zmcphub-mcp.exe`、`zmcphub-ui.exe` 复制到 `<SuiteRoot>\tools\z-mcphub\bin\`；
 2. 复制文档与 `docs\`；
-3. 调用 `installer\register_tool.ps1` 把 `z-mcphub` 1.0.0 写入 `<SuiteRoot>\data\installed.json`，之后可由 Z-UpdateCenter 统一检查更新。
+3. 调用 `installer\register_tool.ps1` 把 `z-mcphub` 1.0.1 写入 `<SuiteRoot>\data\installed.json`，之后可由 Z-UpdateCenter 统一检查更新。
 
 ## 接入 Z-AgentHub
 

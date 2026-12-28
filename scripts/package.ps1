@@ -1,7 +1,7 @@
-# 打包 Z-MCP Hub 便携发布包：release\dist\Z-MCP-Hub-1.0.0-win64.zip（附 SHA-256 与字节数）
-# 用法：.\scripts\package.ps1 [-Version 1.0.0]
+# 打包 Z-MCP Hub 便携发布包：release\dist\Z-MCP-Hub-1.0.1-win64.zip（附 SHA-256 与字节数）
+# 用法：.\scripts\package.ps1 [-Version 1.0.1]
 param(
-  [string]$Version = '1.0.0'
+  [string]$Version = '1.0.1'
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot

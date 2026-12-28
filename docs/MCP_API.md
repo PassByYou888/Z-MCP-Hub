@@ -12,7 +12,7 @@ zmcphub-mcp.exe [--data-dir=<dir>] [--suite=<dir>] [--agenthub-config=<file>]
 
 ## 2. 协议方法
 
-- `initialize` → 返回 `protocolVersion: 2025-06-18`、`serverInfo: { name: "z-mcphub-mcp", version: "1.0.0" }`、`capabilities: { tools, prompts, resources }`。
+- `initialize` → 返回 `protocolVersion: 2025-06-18`、`serverInfo: { name: "z-mcphub-mcp", version: "1.0.1" }`、`capabilities: { tools, prompts, resources }`。
 - `notifications/initialized`：接受并忽略。
 - `ping`：返回空对象。
 - `tools/list`：返回 11 个 `mcphub_*` 工具及其 inputSchema。

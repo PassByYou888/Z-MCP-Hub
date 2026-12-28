@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | Windows 10 x64 | 支持（未单独实测） | 仅用 Win32 进程/管道/PrintWindow 等稳定 API |
 | Windows 11 x64 | 支持（已实测） | 开发与验证环境；高 DPI 感知符合 Z 系 DPI 审计 |
-| Windows ARM64 | 未验证 | 需 FPC ARM64 Windows 交叉/本机编译，未在 1.0.0 范围 |
-| Linux x86_64 | 不支持（1.0.0） | 配置适配器与进程管理按 Windows 约定实现 |
-| macOS | 不支持（1.0.0） | 同上 |
+| Windows ARM64 | 未验证 | 需 FPC ARM64 Windows 交叉/本机编译，未在 1.0.1 范围 |
+| Linux x86_64 | 不支持（1.0.1） | 配置适配器与进程管理按 Windows 约定实现 |
+| macOS | 不支持（1.0.1） | 同上 |
 
 ## 2. 编译环境
 
@@ -26,14 +26,14 @@
 ## 4. DPI 与多屏
 
 - `.lpi` 已启用 manifest（`UseSPIManifest`、`XPManifest`），`ui_audit.py dpi` 审计通过。
-- UI 使用 LCL 自动缩放与 `Anchors` 布局；125%/150% 及多屏混合 DPI 建议在目标机器上做一次目检（1.0.0 实测为 100% 缩放单屏）。
+- UI 使用 LCL 自动缩放与 `Anchors` 布局；125%/150% 及多屏混合 DPI 建议在目标机器上做一次目检（1.0.1 实测为 100% 缩放单屏）。
 
 ## 5. 与被集成方的版本兼容
 
 - MCP 协议：`2025-06-18`（stdio，换行分隔 JSON-RPC 2.0）；与 Z 系工具当前内置 MCP 服务版本对齐。
 - ZToolBox：读取 `<suite>\data\installed.json` 的已安装工具列表与 `apps\<tool>\...` 布局。
 - Z-AgentHub：读写配置的 `sources.mcp_servers` 数组；`ToolRegistry` 命名规则 `mcp__<server_id>__<tool>`。
-- Z-UpdateCenter：索引 id `z-mcphub`，发布资产 `Z-MCP-Hub-1.0.0-win64.zip`。
+- Z-UpdateCenter：索引 id `z-mcphub`，发布资产 `Z-MCP-Hub-1.0.1-win64.zip`。
 
 ## 6. 已知边界
 

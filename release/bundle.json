@@ -14,7 +14,7 @@
     "homepage": "https://github.com/PassByYou888/Z-MCP-Hub",
     "tags": ["pascal", "freepascal", "lazarus", "lcl", "mcp", "mcp-hub", "mcp-client", "agent-tools", "z-agenthub", "ztoolbox", "cli", "windows", "desktop", "health-check", "tool-call"],
     "caps": ["z-mcphub", "mcp-discovery", "mcp-health-check", "mcp-tool-call", "mcp-config-wiring", "config-rollback", "mcp-server", "cli", "desktop-workbench"],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "GPL-3.0-or-later",
     "platform": "Windows x64 (Lazarus + FPC 3.2.2)"
   },
@@ -23,11 +23,11 @@
       "name": "Windows x64 成品包",
       "desc": "便携发布包：zmcphub-ui.exe / zmcphub-cli.exe / zmcphub-mcp.exe + 全量源码、文档、脚本与安装器",
       "platform": "Windows x64",
-      "version": "1.0.0",
-      "file": "dist/Z-MCP-Hub-1.0.0-win64.zip",
+      "version": "1.0.1",
+      "file": "dist/Z-MCP-Hub-1.0.1-win64.zip",
       "links": [
-        {"kind": "github", "url": "https://github.com/PassByYou888/Z-MCP-Hub/releases/download/v1.0.0/Z-MCP-Hub-1.0.0-win64.zip", "label_zh": "GitHub 下载", "label_en": "GitHub download"},
-        {"kind": "gitee", "url": "https://gitee.com/passbyyou888/Z-MCP-Hub/releases/download/v1.0.0/Z-MCP-Hub-1.0.0-win64.zip", "label_zh": "Gitee 下载", "label_en": "Gitee download"}
+        {"kind": "github", "url": "https://github.com/PassByYou888/Z-MCP-Hub/releases/download/v1.0.1/Z-MCP-Hub-1.0.1-win64.zip", "label_zh": "GitHub 下载", "label_en": "GitHub download"},
+        {"kind": "gitee", "url": "https://gitee.com/passbyyou888/Z-MCP-Hub/releases/download/v1.0.1/Z-MCP-Hub-1.0.1-win64.zip", "label_zh": "Gitee 下载", "label_en": "Gitee download"}
       ]
     }
   ],
@@ -57,6 +57,12 @@
     {"file": "../docs/screenshots/zmcphub-ui-main.png", "title": "Z-MCP Hub 主界面", "title_en": "Z-MCP Hub main window"},
     {"file": "../docs/screenshots/zmcphub-ui-health.png", "title": "健康检查 11/11 正常", "title_en": "Health check 11/11 ok"},
     {"file": "../docs/screenshots/zmcphub-ui-tools.png", "title": "工具列表与试调", "title_en": "Tool list and trial call"},
-    {"file": "../docs/screenshots/zmcphub-ui-dark.png", "title": "深色主题", "title_en": "Dark theme"}
+    {"file": "../docs/screenshots/zmcphub-ui-dark.png", "title": "深色主题", "title_en": "Dark theme"},
+    {"file": "../docs/images/01-positioning-vs-agenthub.png", "title": "一图看懂：Z-MCP Hub 与 Z-AgentHub 的关系", "title_en": "How Z-MCP Hub relates to Z-AgentHub"},
+    {"file": "../docs/images/02-architecture.png", "title": "系统架构：一套服务层，三个入口", "title_en": "Architecture: one service layer, three entry points"},
+    {"file": "../docs/images/03-workflow-inspect-troubleshoot.png", "title": "巡检与排障 5 步流程", "title_en": "Inspect and troubleshoot in 5 steps"},
+    {"file": "../docs/images/04-workflow-safe-wiring.png", "title": "安全接入：预览→备份→写入→可回滚", "title_en": "Safe wiring: preview, backup, write, rollback"},
+    {"file": "../docs/images/05-data-sources-and-storage.png", "title": "数据来源与数据目录", "title_en": "Data sources and data directory"},
+    {"file": "../docs/images/06-choose-entry.png", "title": "三个入口怎么选", "title_en": "Which entry point to use"}
   ]
 }

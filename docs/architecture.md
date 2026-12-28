@@ -1,4 +1,4 @@
-# 架构说明（Z-MCP Hub 1.0.0）
+# 架构说明（Z-MCP Hub 1.0.1）
 
 ## 1. 总览
 
@@ -25,10 +25,44 @@ Z-MCP Hub 是「一个服务层 + 三个宿主入口」的结构：
 - **CLI → 服务层**：`Z.McpHub.Cli` 解析参数并调用 `Z.McpHub.Service`，输出文本或 JSON。
 - **MCP → 服务层**：`Z.McpHub.SelfMCP` 实现 MCP stdio 循环（换行分隔 JSON-RPC 2.0），把 `tools/call` 映射到与 CLI 相同的服务方法。
 
+### 1.1 架构与数据流图
+
+![系统架构：一套服务层，三个入口](images/02-architecture.png)
+
+![数据来源与数据目录](images/05-data-sources-and-storage.png)
+
+安全接入时序（Mermaid，GitHub/Gitee 直接渲染）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant UI as 桌面工作台
+    participant CLI as zmcphub-cli
+    participant CFG as Config 适配器
+    participant FS as 备份/配置文件
+    U->>UI: 选中服务，点「接入选中服务」
+    UI->>CLI: zShell 子进程 config preview --json
+    CLI-->>UI: 前后差异 / 条目（只读）
+    UI-->>U: 展示预览并请求确认
+    U->>UI: 确认写入
+    UI->>CLI: zShell 子进程 config apply --confirm --json
+    CLI->>CFG: Apply(confirm=true)
+    CFG->>FS: 备份 <client>-<stamp>.json
+    CFG->>FS: 原子写入 sources.mcp_servers
+    CFG-->>CLI: 结果 + backup 路径
+    CLI-->>UI: 成功 JSON
+    opt 需要撤销
+        U->>UI: 点「回滚最近一次接入」
+        UI->>CLI: config rollback --json
+        CLI->>CFG: Rollback()
+        CFG->>FS: 按最近备份逐字节还原
+    end
+```
 ## 2. 单元职责
 
 - `src/Z.McpHub.Json.pas`：轻量 JSON 值类型（对象用有序键数组保存；键查找为手写 ASCII 小写比较，避免 GUI 进程中 LCL 的 UTF8 比较回调）。
-- `src/Z.McpHub.Types.pas`：常量（`MCPHUB_VERSION='1.0.0'`、`MCPHUB_PROTOCOL='2025-06-18'`）、`TMCPServerEntry`、`TMCPToolDef`、`TMcpHubResult`、Win32 命令行参数转义 `BuildCmdLine`。
+- `src/Z.McpHub.Types.pas`：常量（`MCPHUB_VERSION='1.0.1'`、`MCPHUB_PROTOCOL='2025-06-18'`）、`TMCPServerEntry`、`TMCPToolDef`、`TMcpHubResult`、Win32 命令行参数转义 `BuildCmdLine`。
 - `src/Z.McpHub.Store.pas`：发现与登记。负责套件目录探测（命令行 → 可执行文件相对路径 → `ZTOOLBOX_ROOT` → 本机盘符扫描的 `ZToolBox\data\installed.json`）、读取 `installed.json` 与 Z-AgentHub 配置 `sources.mcp_servers`、加载/保存手工登记 `registry.json`、合并去重、计算 `wired_clients`、维护 `backups\history.json`。
 - `src/Z.McpHub.Client.pas`：stdio MCP 客户端。启动服务子进程（`CreateProcess` + 管道），发送 `initialize` → `notifications/initialized` → `tools/list` / `tools/call`，按超时等待响应（读取线程 + 事件），返回结果或超时/错误文本。
 - `src/Z.McpHub.Config.pas`：客户端配置适配器（目前 `z-agenthub`）。`Preview` 只读计算 before/after；`Apply` 需 `confirm=true`，先生成 `backups\<client>-<stamp>.json` 备份，再写临时文件并替换，最后追加 `history.json` 记录；`Rollback` 取最近可用备份还原并记录；`History` 列出记录；`ResolvePath` 解析路径（参数 → `Z_AGENTHUB_CONFIG` → 套件内约定位置）。
